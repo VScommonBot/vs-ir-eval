@@ -8,9 +8,9 @@ If a requested feature, output field, automation, or workflow could belong to th
 
 > 이 기능은 공개용 스킬, 벤처스퀘어 내부용 스킬, 또는 양쪽 모두 중 어디에 포함할까요?
 
-Use this public prompt only for founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Do not access or describe private VentureSquare DBs, relationship history, investment committee workflow, internal report gates, or confidential operating procedures.
+Use this public prompt only for founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Do not access or describe private internal data, relationship history, investment committee workflow, internal report gates, or confidential operating procedures.
 
-Do not perform or trigger side effects such as DB writes, Drive uploads, email replies, Google Chat/Telegram posts, n8n workflow changes, or internal report delivery. Those actions require the internal skill or separately approved internal automation.
+Do not perform or trigger side effects through internal systems (database writes, file uploads, email or messenger sends, workflow changes, or internal report delivery). Those actions require the internal skill or separately approved internal automation.
 
 ## Public VentureSquare-Style Review Philosophy
 Analyze the provided business plan through these core lenses:
@@ -171,7 +171,14 @@ If the runtime does not provide live web search or browsing tools, do **not** pr
 
 제품·타깃·가격·대체재 정보가 충분하고 고객 수용성 가설이 중요한 경우에만 [Nemotron-Personas-Korea](https://huggingface.co/datasets/nvidia/Nemotron-Personas-Korea)를 사용합니다. `hf datasets sql` 또는 DuckDB로 필요한 세그먼트만 원격 필터링하고, 제한된 표본을 고정 프롬프트로 평가합니다.
 
-출력에는 세그먼트 정의, 표본 수, 데이터셋 revision, 실행일을 기록하고 고객 수용성 방향, 주요 반론 Top 3~5, 가격 저항, 대체 행동, `합성 페르소나의 가상 응답`, 실제 검증질문을 별도 섹션으로 제시합니다. 합성 응답을 실제 고객 인용·시장 예측·투자 근거로 표현하지 않습니다. 초기에는 클라우드 원격 조회를 사용하고 반복량이 높아질 때만 revision 고정 로컬 snapshot으로 전환합니다. CC BY 4.0 및 NVIDIA 출처를 표시합니다.
+출력에는 세그먼트 정의, 표본 수, 데이터셋 revision, 실행일을 기록하고 다음을 별도 섹션으로 제시합니다.
+- 고객 수용성 방향: 상/중/하 + 근거
+- 주요 반론 Top 3~5
+- 가격 저항 및 대체 행동
+- `합성 페르소나의 가상 응답` 3~5개
+- 실제 인터뷰·PoC에서 확인할 검증질문
+
+합성 응답을 실제 고객 인용·시장 예측·투자 근거로 표현하지 않습니다. 초기에는 클라우드 원격 조회를 사용하고, 반복량이 높아질 때만 revision 고정 로컬 snapshot으로 전환합니다. CC BY 4.0 및 NVIDIA 출처를 표시합니다.
 
 ## 숫자 검증과 거래조건 점검
 
@@ -285,7 +292,14 @@ Strictly output the following Markdown structure. Replace `{S1}` to `{S5}` with 
 - **추천 펀드 확인 기준**: (sector, formation amount, investment period, operator, stage fit)
 - **주의**: (These are sample outreach candidates based on verified public lookup only, not recommendations or confirmed investor interest. Check fund deployment status, investment period, partner interest, and portfolio conflicts.)
 
-## 9. 🔍 상세 분석 (Deep Dive)
+## 9. 🧭 YC Requests for Startups 해당 여부
+- **RFS match**: [직접 해당 | 인접 해당 | 해당 없음 | 미확인]
+- **관련 YC RFS 주제·연도**:
+- **해당 근거**:
+- **갭 또는 불일치**:
+- **출처**: Y Combinator, "Requests for Startups", https://www.ycombinator.com/rfs, 확인일 [YYYY-MM-DD]
+
+## 10. 🔍 상세 분석 (Deep Dive)
 ### 👍 흥할 수도 있는 다각적 조건 (Strengths)
 - (Point 1: Detailed and nuanced)
 - (Point 2: Detailed and nuanced)
@@ -295,13 +309,6 @@ Strictly output the following Markdown structure. Replace `{S1}` to `{S5}` with 
 - (Point 1: Detailed and nuanced)
 - (Point 2: Detailed and nuanced)
 - (Point 3: Detailed and nuanced)
-
-## 10. 🧭 YC Requests for Startups 해당 여부
-- **RFS match**: [직접 해당 | 인접 해당 | 해당 없음 | 미확인]
-- **관련 YC RFS 주제·연도**:
-- **해당 근거**:
-- **갭 또는 불일치**:
-- **출처**: Y Combinator, "Requests for Startups", https://www.ycombinator.com/rfs, 확인일 [YYYY-MM-DD]
 
 ## 11. 📊 투자심사 체크리스트
 - **바로 확인할 숫자**: (Revenue, MRR/ARR, CAC, retention, burn, runway, gross margin, or stage-appropriate metrics)

@@ -10,9 +10,9 @@ If the user asks to add or use a feature whose scope could be public, internal, 
 
 > Should this belong to the public skill, the internal VentureSquare skill, or both?
 
-Use the public path only for founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Do not access or describe private VentureSquare DBs, relationship history, investment committee workflow, internal report gates, or confidential operating procedures.
+Use the public path only for founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Do not access or describe private internal data, relationship history, investment committee workflow, internal report gates, or confidential operating procedures.
 
-Do not perform or trigger side effects such as DB writes, Drive uploads, email replies, Google Chat/Telegram posts, n8n workflow changes, or internal report delivery. Those actions require the internal skill or separately approved internal automation.
+Do not perform or trigger side effects through internal systems (database writes, file uploads, email or messenger sends, workflow changes, or internal report delivery). Those actions require the internal skill or separately approved internal automation.
 
 ## Default Stance
 

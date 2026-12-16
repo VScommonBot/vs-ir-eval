@@ -10,9 +10,9 @@ If the user asks to add or use a feature whose scope could be public, internal, 
 
 > Should this belong to the public skill, the internal VentureSquare skill, or both?
 
-Use the public path only for founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Do not access or describe private VentureSquare DBs, relationship history, investment committee workflow, internal report gates, or confidential operating procedures.
+Use the public path only for founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Do not access or describe private internal data, relationship history, investment committee workflow, internal report gates, or confidential operating procedures.
 
-Do not perform or trigger side effects such as DB writes, Drive uploads, email replies, Google Chat/Telegram posts, n8n workflow changes, or internal report delivery. Those actions require the internal skill or separately approved internal automation.
+Do not perform or trigger side effects through internal systems (database writes, file uploads, email or messenger sends, workflow changes, or internal report delivery). Those actions require the internal skill or separately approved internal automation.
 
 ## Default Stance
 
@@ -144,6 +144,7 @@ Research priorities:
 7. For Korea-focused investor discovery, use the official VCS investor search page: https://www.vcs.go.kr/web/portal/investor/list
 8. For Korea-focused fund discovery, use the official VCS fund manager search page: https://www.vcs.go.kr/web/portal/rsh/list
 9. Treat investor/fund matches as outreach planning examples, not recommendations or confirmed fit.
+10. Check the latest/current YC Requests for Startups page and state whether the startup is a direct match, adjacent match, no clear match, or not checked. Cite the RFS source and checked date.
 
 Preferred source hierarchy:
 
@@ -206,6 +207,12 @@ Do not lead with a total score or radar chart. Output:
 ## 7. Next Actions
 - ...
 
+## 8. YC Requests for Startups Fit
+- **RFS match**: [Direct match | Adjacent match | No clear match | Not checked]
+- **Relevant YC RFS theme/year**:
+- **Why it matches or does not match**:
+- **Source**: Y Combinator, "Requests for Startups", https://www.ycombinator.com/rfs, checked [YYYY-MM-DD]
+
 > This is a mentoring aid, not investment advice or an investment decision.
 ```
 
@@ -249,6 +256,11 @@ Use this for a compact investor-style pre-review memo.
 - **Investor search**: https://www.vcs.go.kr/web/portal/investor/list
 - **Fund search**: https://www.vcs.go.kr/web/portal/rsh/list
 - **Caveat**: Candidates are outreach examples, not recommendations or confirmed investment fit.
+
+## 8. YC Requests for Startups Fit
+| Match | Relevant RFS theme/year | Evidence from startup | Gap | Source |
+|---|---|---|---|---|
+| [Direct / Adjacent / No clear match / Not checked] | ... | ... | ... | Y Combinator, Requests for Startups, https://www.ycombinator.com/rfs, checked [YYYY-MM-DD] |
 
 > This is a pre-review aid, not investment advice or an investment decision.
 ```
