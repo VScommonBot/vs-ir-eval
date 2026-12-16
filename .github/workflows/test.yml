@@ -1,0 +1,29 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Calculator examples
+        run: |
+          python3 scripts/ir_calc.py score examples/score.json > /dev/null
+          python3 scripts/ir_calc.py metrics examples/metrics.json > /dev/null
+          python3 scripts/ir_calc.py market examples/market.json > /dev/null
+          python3 scripts/ir_calc.py captable examples/captable.json > /dev/null
+      - name: Prompt copies match canonical root files
+        run: |
+          diff VS_IR_EVAL.prompt.md web-app/VS_IR_EVAL.prompt.md
+          diff VS_IR_EVAL.ko.prompt.md web-app/VS_IR_EVAL.ko.prompt.md

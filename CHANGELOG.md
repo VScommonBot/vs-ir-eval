@@ -2,6 +2,10 @@
 
 All notable changes to this repository are recorded here. Dates are when the change was described in the project docs.
 
+## Unreleased
+
+- Added GitHub Actions CI (`.github/workflows/test.yml`): unit tests, calculator examples, and prompt-copy sync check on push and pull requests.
+
 ## 1.2.0 — 2026-12-16
 
 - Web app: added a direct API mode (`OPENAI_API_KEY` + `OPENAI_MODEL`, optional `OPENAI_BASE_URL` for OpenAI-compatible endpoints) so the demo runs standalone as a public demo. Bridge mode (`OPENCLAW_BRIDGE` + `OPENCLAW_MODEL`) is unchanged and takes precedence when set. The API key is read only from the server environment and never written to responses or logs.
