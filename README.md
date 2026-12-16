@@ -227,6 +227,8 @@ php -S 127.0.0.1:8080 -t web-app
 
 `OPENCLAW_BRIDGE` (required) is the file path of the bridge script that calls the model gateway. The script is not included in this repository. It must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). If the variable is unset or the file does not exist, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set it in the server configuration there.
 
+The web app reads its system prompt from `VS_IR_EVAL.prompt.md` / `VS_IR_EVAL.ko.prompt.md` at the repository root, so deploy the whole repository (keep `web-app/` next to those files), not only the `web-app/` directory. If the file is missing, the app logs an error and falls back to a short built-in prompt.
+
 Public deployment checklist:
 
 - Tell users that submitted text is sent to the OpenAI API and require consent.

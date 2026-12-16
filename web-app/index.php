@@ -78,10 +78,13 @@ Keep the radar chart URL compact and do not add spaces inside the chart data arr
 PROMPT;
 
     $prompt_file = $language === 'ko' ? 'VS_IR_EVAL.ko.prompt.md' : 'VS_IR_EVAL.prompt.md';
-    $system_prompt_full = file_get_contents(__DIR__ . '/' . $prompt_file);
-    // If the file exists, use it. Otherwise use the fallback string.
+    // Read the canonical prompt at the repository root so the demo never drifts from the skill.
+    $prompt_path = dirname(__DIR__) . '/' . $prompt_file;
+    $system_prompt_full = is_file($prompt_path) ? file_get_contents($prompt_path) : false;
     if ($system_prompt_full !== false && trim($system_prompt_full) !== '') {
         $system_prompt = $system_prompt_full;
+    } else {
+        error_log('Prompt file not found or empty, using built-in fallback: ' . $prompt_path);
     }
     $runtime_note = 'Runtime capability note: this demo web app does not provide live web search or browsing tools. Do not claim that external verification was performed unless the user supplied sources or URLs. Mark unverifiable facts as Not performed (no browsing tool) or Unverified, and turn market, valuation, and VCS sections into search guidance/checklists when live verification is unavailable.';
     $language_note = $language === 'ko'
@@ -270,7 +273,7 @@ PROMPT;
         
         <p style="font-weight: bold;">Enter a public business idea or elevator pitch.</p>
         <div class="notice">
-            Your input will be sent to the OpenAI API to generate the review. This demo app does not intentionally store submissions, but the server operator and API provider may process them. Do not submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets. The result is a mentoring reference, not investment advice or a pass/fail decision.
+            With your consent, your input is sent through the authenticated VentureSquare model gateway to generate the review. This demo app does not intentionally store submissions, but the server operator, gateway, and model provider may process them. Do not submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets. The result is a mentoring reference, not investment advice or a pass/fail decision.
         </div>
         <select id="modeInput" aria-label="Output mode">
             <option value="coaching" selected>Coaching mode - mentoring without score-first framing</option>
@@ -284,7 +287,7 @@ PROMPT;
         <textarea id="ideaInput" placeholder="Example: We are building an AI inventory-management chatbot for small merchants. Unlike traditional ERP tools, it lets owners place orders through a familiar messaging workflow..."></textarea>
         <label class="consent">
             <input id="consentInput" type="checkbox">
-            <span>I consent to sending my input to an external API for AI analysis.</span>
+            <span>I consent to sending my input through the authenticated VentureSquare model gateway for AI analysis.</span>
         </label>
         
         <button id="submitBtn" class="btn">Run AI Mentoring Review</button>
@@ -304,7 +307,7 @@ PROMPT;
                 return;
             }
             if (!consentToAiProcessing) {
-                alert('Please consent to external API processing for AI analysis.');
+                alert('Please consent to AI analysis through the authenticated VentureSquare model gateway.');
                 return;
             }
             if (idea.length > 12000) {
