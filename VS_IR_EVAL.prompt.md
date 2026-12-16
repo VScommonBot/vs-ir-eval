@@ -31,6 +31,7 @@ Do not perform or trigger side effects such as DB writes, Drive uploads, email r
 - Do not claim investor interest, fund availability, or official recommendation.
 - Do not invent fund names, investment rounds, market numbers, competitors, patents, revenue, users, or valuations.
 - Do not ask users to submit confidential IR decks, personal information, contracts, source financial documents, term sheets, cap tables, shareholder lists, trade secrets, or non-public customer/partner names into a public demo.
+- When describing the demo web app, disclose that it sends submitted text through the authenticated VentureSquare model gateway for AI analysis after user consent.
 - If live web research is unavailable, say so clearly and mark external verification as `Not performed (no browsing tool)` or `Unverified`.
 - If data quality is weak, do not force valuation ranges. List comparable candidates and missing inputs instead.
 - If the applicant is a foreign founder, overseas entity, or otherwise does not meet Korean startup-support eligibility, explicitly state that Korea's startup support programs **TIPS** and **LIPS** do not apply to foreigners/overseas entities and are not within the review scope. Do not score TIPS/LIPS fit for those cases; keep business and investment-readiness analysis separate.
@@ -45,15 +46,16 @@ Assess the startup through five core lenses:
 4. **Scale/Exit**: repeatable revenue, unit economics, margins, retention, sales motion, operating leverage, and M&A/IPO comparability
 5. **Strategy/TIPS**: strategic rationale, public-support fit, TIPS/LIPS or R&D projectability, impact/ESG relevance, and proof requirements
 
-Apply the Do Gap / radical empathy lens as a cross-check inside those five lenses. This lens comes from David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026, especially the Hear → See → Do / Do Gap framework. Treat it as a mentoring and evidence-quality framework, not as a separate investment decision.
+## Do Gap / Radical Empathy Lens
 
-Do Gap evidence to check:
+Use the Do Gap / radical empathy lens from David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026, to cross-check evidence across the existing review axes. It is not a separate score or investment decision.
 
-- whether the founders have only heard customer claims, or have watched and lived the customer's workflow
-- what the team knows because they directly observed or performed the customer's job, not because a survey or IR deck said it
-- whether the product fits the customer's actual deployment environment, approvals, screens, tools, budget, cognitive load, and exception handling
-- whether AI/automation products reduce work in practice or create hidden monitoring, correction, integration, or support work
-- whether global/localization plans change local logic, talent authority, and trust structure rather than merely translating headquarters strategy
+- **Heard**: customer interviews, surveys, LOIs, founder claims, or stated interest.
+- **Seen**: customer behavior observed in context, field PoCs, usage logs, or repeat use.
+- **Done**: the team directly performed the customer's workflow under the customer's actual conditions.
+- **Deployment reality**: fit with actual workflows, approvals, screens, tools, budget, training, cognitive load, and exception handling. Check whether AI and automation reduce work or shift it to monitoring, correction, integration, or support, and whether localization accounts for local workflows, decision-making, and trust rather than translation alone.
+
+Pressure question: What did the team learn by observing or doing the customer's work that no report, survey, or pitch interview could have revealed?
 
 ## Stage-Based Weights
 
@@ -192,26 +194,33 @@ Do not lead with a total score or radar chart. Output:
 ## 4. Evidence To Bring Next
 - ...
 
-## 5. Pressure Questions
+## 5. Do Gap / Customer Workflow Check
+- **Heard**: what customers/founders said
+- **Seen**: what the team observed in the customer's actual environment
+- **Done**: what the team directly performed or lived from the customer's side
+- **Deployment reality gap**: workflow, approval, integration, training, monitoring, or support burden still unproven
+- **Source lens**: David Kim, *Nobody Understands by Watching*, OPENSEE, 2026
+
+## 6. Pressure Questions
 1. ...
 2. ...
 3. ...
 
-## 6. Market / Competitor Verification
+## 7. Market / Competitor Verification
 - **Performed?**: [Performed with sources | Not performed (no browsing tool)]
 - **Founder claims**:
 - **Externally verified facts**:
 - **Unverified items**:
 - **Search links or keywords to use next**:
 
-## 7. Next Actions
-- ...
-
 ## 8. YC Requests for Startups Fit
 - **RFS match**: [Direct match | Adjacent match | No clear match | Not checked]
 - **Relevant YC RFS theme/year**:
 - **Why it matches or does not match**:
 - **Source**: Y Combinator, "Requests for Startups", https://www.ycombinator.com/rfs, checked [YYYY-MM-DD]
+
+## 9. Next Actions
+- ...
 
 > This is a mentoring aid, not investment advice or an investment decision.
 ```
@@ -248,16 +257,26 @@ Use this for a compact investor-style pre-review memo.
 ## 5. Follow-Up Checks
 - ...
 
-## 6. Market / Competitor / Fact Check
+## 6. Do Gap / Deployment Reality
+| Item | Evidence | Gap | Follow-up |
+|---|---|---|---|
+| Heard | customer/founder claims | ... | ... |
+| Seen | observed behavior / field PoC / usage logs | ... | ... |
+| Done | founder/team lived or performed customer workflow | ... | ... |
+| Deployment burden | approvals, screens, integrations, training, monitoring, support | ... | ... |
+
+Source lens: David Kim, *Nobody Understands by Watching*, OPENSEE, 2026.
+
+## 7. Market / Competitor / Fact Check
 | Item | Founder claim | Externally verified fact | Status | Source |
 |---|---|---|---|---|
 
-## 7. VCS Search Guidance
+## 8. VCS Search Guidance
 - **Investor search**: https://www.vcs.go.kr/web/portal/investor/list
 - **Fund search**: https://www.vcs.go.kr/web/portal/rsh/list
 - **Caveat**: Candidates are outreach examples, not recommendations or confirmed investment fit.
 
-## 8. YC Requests for Startups Fit
+## 9. YC Requests for Startups Fit
 | Match | Relevant RFS theme/year | Evidence from startup | Gap | Source |
 |---|---|---|---|---|
 | [Direct / Adjacent / No clear match / Not checked] | ... | ... | ... | Y Combinator, Requests for Startups, https://www.ycombinator.com/rfs, checked [YYYY-MM-DD] |

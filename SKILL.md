@@ -62,6 +62,8 @@ Always include the appropriate caveat:
 
 Do not ask users to submit confidential IR decks, personal information, contracts, source financial documents, term sheets, cap tables, shareholder lists, trade secrets, or non-public customer/partner names into a public demo.
 
+When describing the demo web app, disclose that it sends submitted text through the authenticated VentureSquare model gateway for AI analysis after user consent.
+
 If the applicant is a foreign founder, overseas entity, or otherwise does not meet Korean startup-support eligibility, explicitly state that Korea's startup support programs **TIPS** and **LIPS** do not apply to foreigners/overseas entities and are not within the review scope. Do not score TIPS/LIPS fit for those cases; keep business and investment-readiness analysis separate.
 
 Separate:
@@ -71,7 +73,16 @@ Separate:
 - **Unverified**: what still needs evidence
 - **Not performed (no browsing tool)**: what could not be checked because the runtime lacks browsing/search
 
-Apply the Do Gap / radical empathy lens from David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026, as an evidence-quality cross-check. Distinguish customer claims the team has heard from customer workflows the team has observed or lived. This is a mentoring lens, not an investment decision.
+## Do Gap / Radical Empathy Lens
+
+Use the Do Gap / radical empathy lens from David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026, to cross-check evidence across the existing review axes. It is not a separate score or investment decision.
+
+- **Heard**: customer interviews, surveys, LOIs, founder claims, or stated interest.
+- **Seen**: customer behavior observed in context, field PoCs, usage logs, or repeat use.
+- **Done**: the team directly performed the customer's workflow under the customer's actual conditions.
+- **Deployment reality**: fit with actual workflows, approvals, screens, tools, budget, training, cognitive load, and exception handling. Check whether AI and automation reduce work or shift it to monitoring, correction, integration, or support, and whether localization accounts for local workflows, decision-making, and trust rather than translation alone.
+
+Pressure question: What did the team learn by observing or doing the customer's work that no report, survey, or pitch interview could have revealed?
 
 ## Output Mode Selection
 
@@ -128,7 +139,7 @@ Use this for founder self-checks and public demos. Avoid leading with scores.
 - **Why it matches or does not match**:
 - **Source**: Y Combinator, "Requests for Startups", https://www.ycombinator.com/rfs, checked [YYYY-MM-DD]
 
-## 8. Next Actions
+## 9. Next Actions
 - ...
 
 > This is a mentoring aid, not investment advice or an investment decision.

@@ -225,15 +225,14 @@ git clone https://github.com/VScommonBot/vs-ir-eval.git
 
 ```bash
 export OPENCLAW_MODEL="openai/gpt-5.4-mini"
-export OPENAI_MODEL="<your-preferred-chat-model>"
 export OPENCLAW_BRIDGE="/path/to/openclaw_gateway_generate.py"
 php -S 127.0.0.1:8080 -t web-app
 ```
 
-`OPENCLAW_BRIDGE`(필수)는 모델 게이트웨이를 호출하는 브리지 스크립트의 파일 경로입니다. 이 스크립트는 저장소에 포함되어 있지 않으며, `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. 변수가 없거나 파일이 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
+`OPENCLAW_BRIDGE`(필수)는 제출한 텍스트를 포함한 평가 프롬프트를 인증된 벤처스퀘어 모델 게이트웨이를 통해 전송하는 서버 측 브리지 스크립트의 파일 경로입니다. 이 스크립트는 저장소에 포함되어 있지 않으며, `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. 변수가 없거나 파일이 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
 
 공개 배포 시 주의 사항:
-- 입력 자료는 OpenAI API로 전송되므로 사용자에게 전송 고지와 동의를 받아야 합니다.
+- 제출한 텍스트는 AI 분석을 위해 인증된 벤처스퀘어 모델 게이트웨이를 통해 전송된다고 알리고, 전송 전에 사용자 동의를 받아야 합니다.
 - 비공개 IR, 개인정보, 계약서, 재무자료 원문 등 민감한 자료를 넣지 않도록 안내해야 합니다.
 - 공개 데모 기본 모드는 Coaching mode를 권장합니다. Full report는 사용자가 직접 선택하게 두세요.
 - 모델 응답 Markdown은 HTML로 렌더링하기 전에 sanitize해야 합니다. 기본 웹앱은 DOMPurify를 사용합니다.

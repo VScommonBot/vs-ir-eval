@@ -4,6 +4,8 @@
 
 ## Do Not Enter
 
+The demo web app sends submitted text through the authenticated VentureSquare model gateway for AI analysis after you consent.
+
 - Confidential IR decks or full unpublished pitch materials
 - Personal information
 - Contracts and source financial documents

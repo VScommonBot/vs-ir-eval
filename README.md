@@ -220,16 +220,15 @@ git clone https://github.com/VScommonBot/vs-ir-eval.git
 
 ```bash
 export OPENCLAW_MODEL="openai/gpt-5.4-mini"
-export OPENAI_MODEL="<your-preferred-chat-model>"
 export OPENCLAW_BRIDGE="/path/to/openclaw_gateway_generate.py"
 php -S 127.0.0.1:8080 -t web-app
 ```
 
-`OPENCLAW_BRIDGE` (required) is the file path of the bridge script that calls the model gateway. The script is not included in this repository. It must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). If the variable is unset or the file does not exist, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set it in the server configuration there.
+`OPENCLAW_BRIDGE` (required) is the file path of the server-side bridge script that sends the evaluation prompt, including the submitted text, through the authenticated VentureSquare model gateway. The script is not included in this repository. It must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). If the variable is unset or the file does not exist, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set it in the server configuration there.
 
 Public deployment checklist:
 
-- Tell users that submitted text is sent to the OpenAI API and require consent.
+- Tell users that submitted text is sent through the authenticated VentureSquare model gateway for AI analysis, and require consent before sending it.
 - Warn users not to submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets.
 - Keep Coaching mode as the public default.
 - Keep Korean and English outputs available. Do not remove the Korean prompt/doc files when updating the English public version.

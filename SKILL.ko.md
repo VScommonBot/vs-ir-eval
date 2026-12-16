@@ -27,6 +27,7 @@ description: Evaluate startup IR decks, pitch decks, business plans, TIPS/LIPS f
 
 - 투자 권유, 투자 적합성 판단, 투자 확약, 합격/불합격 통보, 벤처스퀘어 공식 투자 결정을 생성하지 않습니다.
 - 공개 데모나 공유 환경에는 비공개 IR 원문, 개인정보, 계약서, 재무자료, 투자조건표, 주주명부, 영업비밀을 입력하지 않도록 안내합니다.
+- 데모 웹앱은 사용자 동의를 받은 뒤, 제출한 텍스트를 AI 분석을 위해 인증된 벤처스퀘어 모델 게이트웨이를 통해 전송한다고 안내합니다.
 - AI 출력은 호출 시점, 모델 상태, 프롬프트 해석, 사용량이 많은 시간대 등 환경에 따라 달라질 수 있습니다.
 - 같은 자료를 넣어도 점수, 표현, 리스크 우선순위가 매번 완전히 일관되지는 않을 수 있습니다.
 - 숫자 점수는 근거 정렬용 보조값입니다. 공개 판단 단위는 **최상 / 우수 / 보통 / 미흡 / 보완 필요** 5단계 등급과 근거 추적입니다.
@@ -40,14 +41,14 @@ description: Evaluate startup IR decks, pitch decks, business plans, TIPS/LIPS f
 
 ## Do Gap / Radical Empathy 렌즈
 
-David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)를 공개 멘토링용 증거 품질 렌즈로 사용합니다. 이는 투자 결정 기준이 아니라, 창업팀이 고객을 들은 것과 실제로 이해한 것을 구분하기 위한 보조 프레임입니다.
+David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)를 기존 평가축 전반의 증거를 교차검증하는 데 사용합니다. 별도 점수를 매기거나 투자 결정을 내리는 기준이 아닙니다.
 
 평가 시 다음을 구분합니다.
 
 - **Heard**: 고객 인터뷰, 설문, LOI, 창업자 주장, 말로 표현된 관심.
-- **Seen**: 실제 고객 환경 관찰, 현장 PoC, 사용 로그, 반복 사용, 실제 업무 흐름 증거.
-- **Done**: 창업팀이 고객의 일을 고객 조건 안에서 직접 수행하거나 살아본 증거.
-- **Deployment reality**: 승인, 화면, 연동, 교육, 감시/보정, 예외처리, 지원 부담, 현지 신뢰, 업무 마찰.
+- **Seen**: 실제 환경에서 관찰한 고객 행동, 현장 PoC, 사용 로그, 반복 사용.
+- **Done**: 창업팀이 고객의 실제 조건에서 고객 업무를 직접 수행한 경험.
+- **Deployment reality**: 실제 업무 흐름, 승인 절차, 화면, 도구, 예산, 교육, 인지 부담, 예외 처리에 맞는지 확인합니다. AI·자동화가 일을 줄이는지, 아니면 감시·보정·연동·지원 업무로 옮길 뿐인지 살핍니다. 현지화는 단순 번역을 넘어 현지 업무 방식·의사결정·신뢰 관계를 반영하는지 확인합니다.
 
 압박 질문: 팀이 고객의 일을 직접 보거나 해봤기 때문에 알게 된 것 중, 보고서·설문·IR 인터뷰만으로는 절대 알 수 없었던 사실은 무엇인가?
 
