@@ -5,6 +5,9 @@
   "keywords": ["openclaw", "skill", "startup", "investment", "venturesquare", "IR"],
   "author": "VentureSquare",
   "license": "MIT",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -v"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/VScommonBot/vs-ir-eval.git"

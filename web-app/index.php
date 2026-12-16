@@ -57,7 +57,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $model = getenv('OPENCLAW_MODEL') ?: 'openai/gpt-5.4-mini';
+    // No default model is baked in; set OPENCLAW_MODEL in the server environment.
+    $model = (string)getenv('OPENCLAW_MODEL');
+    if ($model === '') {
+        http_response_code(500);
+        echo json_encode(['error' => 'Server configuration error: OPENCLAW_MODEL is not set.']);
+        exit;
+    }
 
     $system_prompt = <<<PROMPT
 # VS IR Evaluation Framework

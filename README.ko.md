@@ -4,11 +4,9 @@
 
 기존의 단순 요약 봇을 넘어, **'진짜 고객을 만나는가?', '우리 말고는 하기 어려운가?', '역량 없는 리더가 완성되지 않은 기술에 집착하는 것은 아닌가?'** 등 초기 투자 심사역의 날카로운 관점으로 사업을 해체하고 압박 질문을 도출합니다.
 
-2026-05 업데이트로 Sequoia, Y Combinator, a16z, Bessemer의 공개 투자/피치/지표 프레임워크를 보조 렌즈로 접목했습니다. 단, 이 저장소는 공개 배포용이므로 실제 투자 의사결정, 투자 권유, 내부 투자위원회 기준을 대체하지 않습니다.
+Sequoia, Y Combinator, a16z, Bessemer의 공개 투자/피치/지표 프레임워크를 보조 렌즈로 접목하고, 종합 판단은 점수가 아니라 **최상 / 우수 / 보통 / 미흡 / 보완 필요** 5단계 등급으로 구분하며, IR 자기주장과 외부 검증 사실을 분리합니다. VCS 투자사·펀드 매칭은 확정 추천이 아니라 공식 사이트 검색 가이드와 공개 정보 기반 샘플 후보 소개입니다. David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)에서 제시한 Do Gap / Radical Empathy 렌즈도 함께 사용합니다. 이 렌즈는 공개 멘토링과 투자심사 준비에서 창업팀이 고객을 들은 수준인지, 실제 현장에서 보고 고객 업무를 살아본 수준인지를 구분하는 증거 품질 기준입니다.
 
-2026-05 보완 업데이트에서는 점수 중심 출력의 오용 위험을 줄이기 위해 종합 판단을 **최상 / 우수 / 보통 / 미흡 / 보완 필요** 5단계 등급으로 구분하고, IR 자기주장과 외부 검증 사실을 분리하도록 바꿨습니다. VCS 투자사·펀드 매칭도 확정 추천이 아니라 공식 사이트 검색 가이드와 공개 정보 기반 샘플 후보 소개로 톤을 낮췄습니다.
-
-2026-06 업데이트에서는 David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)에서 제시한 Do Gap / Radical Empathy 렌즈를 추가했습니다. 이 렌즈는 공개 멘토링과 투자심사 준비에서 창업팀이 고객을 들은 수준인지, 실제 현장에서 보고 고객 업무를 살아본 수준인지를 구분하는 증거 품질 기준입니다.
+단, 이 저장소는 공개 배포용이므로 실제 투자 의사결정, 투자 권유, 내부 투자위원회 기준을 대체하지 않습니다. 변경 이력은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ## 공개용과 내부용 기능 구분
 
@@ -16,15 +14,15 @@
 
 > 이 기능은 공개용 스킬, 벤처스퀘어 내부용 스킬, 또는 양쪽 모두 중 어디에 포함할까요?
 
-공개용 기능은 창업자 코칭, 공개 데모, 외부 공유 가능한 피드백, 근거 기반 준비 가이드에 한정합니다. 내부용 기능은 벤처스퀘어 DB 조회, 관계 이력, 투자심의 워크플로우, Gmail/Drive/Google Chat 처리, 보고서 업로드·전달, 내부 coverage gate, revision logging을 포함합니다.
+공개용 기능은 창업자 코칭, 공개 데모, 외부 공유 가능한 피드백, 근거 기반 준비 가이드에 한정합니다. 내부 시스템 연동이 필요한 기능(비공개 데이터 조회, 관계 이력, 투자심의 워크플로우, 내부 메시지 처리, 보고서 업로드·전달, 내부 검증 게이트, revision logging)은 내부용입니다.
 
-이 공개 저장소는 DB write, Drive 업로드, 이메일 회신, Google Chat/Telegram 발송, n8n 워크플로우 변경, 내부 보고서 전달 같은 사이드 이펙트를 직접 수행하지 않습니다. 해당 작업은 비공개 내부 스킬 또는 명시적으로 승인된 내부 자동화에 둡니다.
+이 공개 저장소는 내부 시스템을 통한 사이드 이펙트(DB write, 파일 업로드, 이메일·메신저 발송, 워크플로우 변경, 내부 보고서 전달)를 직접 수행하지 않습니다. 해당 작업은 비공개 내부 스킬 또는 명시적으로 승인된 내부 자동화에 둡니다.
 
 공개 데모나 외부 공유 전에 [공개 사용 안내](NOTICE.md)를 먼저 확인하세요.
 
 ## 사용법 (Usage)
 
-OpenClaw 에이전트(또는 호환되는 프롬프트 환경)에 사업계획서, IR 덱 텍스트, 또는 아이디어 요약본을 전달하며 아래처럼 요청하세요.
+호환되는 에이전트나 프롬프트 환경([설치](#설치-installation) 참고)에 사업계획서, IR 덱 텍스트, 또는 아이디어 요약본을 전달하며 아래처럼 요청하세요.
 
 > **"이 사업계획서를 vs-ir-eval 스킬로 평가해줘"**  
 > **"벤처스퀘어 스타일로 이 스타트업 분석해줘"**
@@ -187,7 +185,7 @@ OpenClaw 에이전트(또는 호환되는 프롬프트 환경)에 사업계획�
 - https://www.vcs.go.kr/web/portal/investor/list
 - https://www.vcs.go.kr/web/portal/rsh/list
 
-## 숫자 검증 (v1.1.0, 2026-11)
+## 숫자 검증
 
 판단은 기존 벤처스퀘어 프레임이 하고, 숫자는 계산 도구로 다시 확인할 수 있게 했습니다. 평가축, 업력별 가중치, 5단계 등급은 바뀌지 않았습니다.
 
@@ -209,28 +207,49 @@ python3 scripts/ir_calc.py metrics examples/metrics.json
 
 ## 설치 (Installation)
 
-이 스킬은 OpenClaw의 `skills` 디렉토리에 복사하여 즉시 사용할 수 있습니다.
+사용 환경에 맞는 경로를 고르세요. 세 경로 모두 같은 파일을 쓰며, 프롬프트 정본은 루트의 `VS_IR_EVAL.prompt.md`와 `VS_IR_EVAL.ko.prompt.md`입니다.
+
+**1. 에이전트 스킬 디렉터리** — 사용하는 에이전트 런타임이 스캔하는 스킬 디렉터리에 클론합니다. 경로는 런타임마다 다르며, 아래는 OpenClaw 예시입니다.
 
 ```bash
-# 스킬 디렉토리로 이동
-cd ~/.openclaw/workspace/skills
-
-# 저장소 클론
+cd ~/.openclaw/workspace/skills   # 또는 사용하는 런타임의 스킬 디렉터리
 git clone https://github.com/VScommonBot/vs-ir-eval.git
 ```
+
+**2. 프롬프트만 사용** — 설치가 필요 없습니다. `VS_IR_EVAL.ko.prompt.md`(영어 출력은 `VS_IR_EVAL.prompt.md`)를 원하는 채팅 모델의 시스템 프롬프트로 붙여 넣고 사업계획서나 IR 텍스트를 전달하세요.
+
+**3. 계산 도구만 사용** — 아무 곳에나 클론하고 Python 3(표준 라이브러리만 사용)로 숫자 검증을 실행합니다.
+
+```bash
+git clone https://github.com/VScommonBot/vs-ir-eval.git
+cd vs-ir-eval
+python3 scripts/ir_calc.py metrics examples/metrics.json
+```
+
+## 보고서 저장 규약
+
+에이전트가 검토 결과를 파일로 저장할 때는 기업·날짜당 Markdown 파일 하나로 저장해 찾기·비교하기 쉽게 합니다.
+
+```text
+reports/<company-slug>-<YYYY-MM-DD>-<mode>.md
+# 예: reports/acme-robotics-2026-12-16-screening.md
+```
+
+`<mode>`는 `coaching`, `screening`, `full` 중 하나입니다. 보고서 머리말에는 모드, 출력 언어, 사용한 입력 자료, 외부 검증 수행 여부를 명시합니다. 같은 기업의 이전 보고서를 덮어쓰지 말고 `-v2` 같은 버전 접미사를 붙입니다. 비공개 자료로 만든 보고서는 이 공개 저장소가 아닌 비공개 저장소에 둡니다.
 
 ## 웹앱 배포 전 설정
 
 `web-app/index.php`는 공개 데모용 단일 파일 PHP 웹앱입니다. API 키를 소스 코드에 직접 넣지 말고, 서버 환경변수로만 주입하세요.
 
 ```bash
-export OPENCLAW_MODEL="openai/gpt-5.4-mini"
-export OPENAI_MODEL="<your-preferred-chat-model>"
+export OPENCLAW_MODEL="<your-model-id>"   # 필수. 기본 모델이 코드에 박혀 있지 않습니다
 export OPENCLAW_BRIDGE="/path/to/openclaw_gateway_generate.py"
 php -S 127.0.0.1:8080 -t web-app
 ```
 
-`OPENCLAW_BRIDGE`(필수)는 모델 게이트웨이를 호출하는 브리지 스크립트의 파일 경로입니다. 이 스크립트는 저장소에 포함되어 있지 않으며, `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. 변수가 없거나 파일이 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
+`OPENCLAW_BRIDGE`(필수)는 모델 게이트웨이를 호출하는 브리지 스크립트의 파일 경로입니다. 이 스크립트는 저장소에 포함되어 있지 않으므로, 현재 웹앱은 그런 브리지가 있는 환경에서만 동작하는 내부 배포용 데모입니다. 독립적인 공개 데모로 쓰려면 브리지 호출을 직접 모델 API 호출(API 키는 환경변수로 주입)로 바꾸거나 자체 브리지를 제공하세요. 브리지는 `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. `OPENCLAW_MODEL`이나 `OPENCLAW_BRIDGE`가 없거나 브리지 파일이 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
+
+`web-app/` 안의 프롬프트 파일은 데모 편의를 위한 사본입니다. 정본은 루트의 `VS_IR_EVAL.prompt.md`와 `VS_IR_EVAL.ko.prompt.md`이며, 수정은 정본에서 먼저 하고 사본으로 복사합니다([AGENTS.md](AGENTS.md) 참고).
 
 공개 배포 시 주의 사항:
 - 입력 자료는 OpenAI API로 전송되므로 사용자에게 전송 고지와 동의를 받아야 합니다.
