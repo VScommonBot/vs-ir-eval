@@ -36,7 +36,7 @@ Do not delete the Korean files when updating the English version, or vice versa.
 - Internal only: anything that needs internal system integration — private data lookup, relationship history, investment committee workflow, internal messaging, report upload/delivery, internal review gates, revision logging.
 - Never commit secrets (API keys, tokens, passwords), personal information, confidential IR materials, contracts, cap tables, shareholder lists, internal hostnames or paths, or session/work logs. API keys are injected through environment variables only.
 - Do not name specific internal tools, agents, or systems in public docs. Describe the boundary generically ("internal system integration").
-- The web app's model bridge (`OPENCLAW_BRIDGE`) is not part of this repository. Do not commit a bridge script or a default model name; `OPENCLAW_MODEL` and `OPENCLAW_BRIDGE` come from the server environment.
+- The web app's model bridge (`OPENCLAW_BRIDGE`) is not part of this repository. Do not commit a bridge script, an API key, or a default model name; `OPENCLAW_BRIDGE`/`OPENCLAW_MODEL` (bridge mode) and `OPENAI_API_KEY`/`OPENAI_MODEL`/`OPENAI_BASE_URL` (direct API mode) come from the server environment only. Bridge mode takes precedence when `OPENCLAW_BRIDGE` is set.
 
 ## Change history
 

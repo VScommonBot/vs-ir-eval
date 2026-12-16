@@ -239,9 +239,22 @@ reports/<company-slug>-<YYYY-MM-DD>-<mode>.md
 
 `<mode>` is `coaching`, `screening`, or `full`. Keep the report header explicit about the mode, the output language, the input materials used, and whether external verification was performed. Do not overwrite an earlier report for the same company; add a version suffix (`-v2`) instead. Reports built from confidential materials belong in private storage, never in this public repository.
 
+See [examples/example-report-screening.ko.md](examples/example-report-screening.ko.md) for a complete screening-mode report built from the synthetic `examples/*.json` inputs (Korean, fictional data) so agents can match the expected output shape.
+
 ## Web App Setup
 
-`web-app/index.php` is a single-file PHP demo app. Do not place API keys in source code. Inject them only through server environment variables.
+`web-app/index.php` is a single-file PHP demo app with two server-side modes, selected by environment variables. Do not place API keys in source code; inject them only through server environment variables. No default model is baked in for either mode.
+
+**Direct API mode (standalone public demo)** — set an API key and model; the app calls an OpenAI-compatible chat completions endpoint directly:
+
+```bash
+export OPENAI_API_KEY="<your-api-key>"    # server environment only; never commit it
+export OPENAI_MODEL="<your-model-id>"     # required; no default model is baked in
+# export OPENAI_BASE_URL="https://api.openai.com/v1"   # optional; any OpenAI-compatible endpoint
+php -S 127.0.0.1:8080 -t web-app
+```
+
+**Bridge mode (existing deployments)** — set a bridge script path and model; the app shells out to the bridge exactly as before:
 
 ```bash
 export OPENCLAW_MODEL="<your-model-id>"   # required; no default model is baked in
@@ -249,19 +262,19 @@ export OPENCLAW_BRIDGE="/path/to/openclaw_gateway_generate.py"
 php -S 127.0.0.1:8080 -t web-app
 ```
 
-`OPENCLAW_BRIDGE` (required) is the file path of the bridge script that calls the model gateway. The script is not included in this repository, so as shipped the web app is an internal-deployment demo: it only runs where such a bridge exists. To use it as a standalone public demo, replace the bridge call with a direct model API call (with the API key injected via environment variables) or provide your own bridge. The bridge must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). If `OPENCLAW_MODEL` or `OPENCLAW_BRIDGE` is unset, or the bridge file does not exist, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set them in the server configuration there.
+If `OPENCLAW_BRIDGE` is set, bridge mode takes precedence, so existing deployments keep working unchanged even if `OPENAI_API_KEY` is also present. The bridge script is not included in this repository; it must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). In direct API mode the key is sent only in the `Authorization` header to the configured endpoint and is never written to responses or logs; PHP needs `allow_url_fopen` and the OpenSSL extension for the HTTPS call. If neither mode is configured, or a required variable for the selected mode is missing, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set them in the server configuration there.
 
 The prompt files under `web-app/` are copies for the demo's convenience. The canonical versions are the root `VS_IR_EVAL.prompt.md` and `VS_IR_EVAL.ko.prompt.md`; edit those first and copy them over (see [AGENTS.md](AGENTS.md)).
 
 Public deployment checklist:
 
-- Tell users that submitted text is sent to the OpenAI API and require consent.
+- Tell users that submitted text is sent to an external AI API (the provider configured by the server operator) and require consent.
 - Warn users not to submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets.
 - Keep Coaching mode as the public default.
 - Keep Korean and English outputs available. Do not remove the Korean prompt/doc files when updating the English public version.
 - Sanitize Markdown before rendering it as HTML. The demo app uses DOMPurify.
 - Add request-size limits, rate limiting, monitoring, and logging appropriate for your server.
-- Pin CDN assets with integrity checks or self-host them before production deployment.
+- CDN assets (marked, DOMPurify) are pinned to explicit versions with SRI integrity hashes; keep the hashes in sync when updating versions, or self-host the files.
 - The demo app does not provide live browsing tools. When external verification is needed, connect a separate search/browsing tool or provide verified sources in the input.
 
 ## Philosophy

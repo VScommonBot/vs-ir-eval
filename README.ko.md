@@ -237,9 +237,22 @@ reports/<company-slug>-<YYYY-MM-DD>-<mode>.md
 
 `<mode>`는 `coaching`, `screening`, `full` 중 하나입니다. 보고서 머리말에는 모드, 출력 언어, 사용한 입력 자료, 외부 검증 수행 여부를 명시합니다. 같은 기업의 이전 보고서를 덮어쓰지 말고 `-v2` 같은 버전 접미사를 붙입니다. 비공개 자료로 만든 보고서는 이 공개 저장소가 아닌 비공개 저장소에 둡니다.
 
+산출물 형태는 가상 입력 `examples/*.json`으로 만든 screening 모드 완성본 예시 [examples/example-report-screening.ko.md](examples/example-report-screening.ko.md)를 참고하세요.
+
 ## 웹앱 배포 전 설정
 
-`web-app/index.php`는 공개 데모용 단일 파일 PHP 웹앱입니다. API 키를 소스 코드에 직접 넣지 말고, 서버 환경변수로만 주입하세요.
+`web-app/index.php`는 환경변수로 고르는 두 가지 서버 모드를 가진 단일 파일 PHP 데모 웹앱입니다. API 키를 소스 코드에 직접 넣지 말고 서버 환경변수로만 주입하세요. 두 모드 모두 기본 모델이 코드에 박혀 있지 않습니다.
+
+**직접 API 호출 모드 (독립 공개 데모)** — API 키와 모델을 지정하면 OpenAI 호환 chat completions 엔드포인트를 직접 호출합니다.
+
+```bash
+export OPENAI_API_KEY="<your-api-key>"    # 서버 환경변수로만. 커밋 금지
+export OPENAI_MODEL="<your-model-id>"     # 필수. 기본 모델이 코드에 박혀 있지 않습니다
+# export OPENAI_BASE_URL="https://api.openai.com/v1"   # 선택. OpenAI 호환 엔드포인트면 됩니다
+php -S 127.0.0.1:8080 -t web-app
+```
+
+**브리지 모드 (기존 배포)** — 브리지 스크립트 경로와 모델을 지정하면 기존처럼 브리지를 호출합니다.
 
 ```bash
 export OPENCLAW_MODEL="<your-model-id>"   # 필수. 기본 모델이 코드에 박혀 있지 않습니다
@@ -247,17 +260,17 @@ export OPENCLAW_BRIDGE="/path/to/openclaw_gateway_generate.py"
 php -S 127.0.0.1:8080 -t web-app
 ```
 
-`OPENCLAW_BRIDGE`(필수)는 모델 게이트웨이를 호출하는 브리지 스크립트의 파일 경로입니다. 이 스크립트는 저장소에 포함되어 있지 않으므로, 현재 웹앱은 그런 브리지가 있는 환경에서만 동작하는 내부 배포용 데모입니다. 독립적인 공개 데모로 쓰려면 브리지 호출을 직접 모델 API 호출(API 키는 환경변수로 주입)로 바꾸거나 자체 브리지를 제공하세요. 브리지는 `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. `OPENCLAW_MODEL`이나 `OPENCLAW_BRIDGE`가 없거나 브리지 파일이 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
+`OPENCLAW_BRIDGE`가 설정돼 있으면 브리지 모드가 우선하므로, `OPENAI_API_KEY`가 함께 있어도 기존 배포는 그대로 동작합니다. 브리지 스크립트는 저장소에 포함되어 있지 않으며, `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. 직접 API 호출 모드에서 키는 설정된 엔드포인트로 보내는 `Authorization` 헤더에만 실리고 응답·로그에 남지 않습니다. HTTPS 호출에는 PHP의 `allow_url_fopen`과 OpenSSL 확장이 필요합니다. 두 모드 중 어느 것도 설정되지 않았거나 선택된 모드의 필수 변수가 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
 
 `web-app/` 안의 프롬프트 파일은 데모 편의를 위한 사본입니다. 정본은 루트의 `VS_IR_EVAL.prompt.md`와 `VS_IR_EVAL.ko.prompt.md`이며, 수정은 정본에서 먼저 하고 사본으로 복사합니다([AGENTS.md](AGENTS.md) 참고).
 
 공개 배포 시 주의 사항:
-- 입력 자료는 OpenAI API로 전송되므로 사용자에게 전송 고지와 동의를 받아야 합니다.
+- 입력 자료는 외부 AI API(서버 운영자가 설정한 제공자)로 전송되므로 사용자에게 전송 고지와 동의를 받아야 합니다.
 - 비공개 IR, 개인정보, 계약서, 재무자료 원문 등 민감한 자료를 넣지 않도록 안내해야 합니다.
 - 공개 데모 기본 모드는 Coaching mode를 권장합니다. Full report는 사용자가 직접 선택하게 두세요.
 - 모델 응답 Markdown은 HTML로 렌더링하기 전에 sanitize해야 합니다. 기본 웹앱은 DOMPurify를 사용합니다.
 - 공개 서버에 배포할 때는 웹서버 또는 애플리케이션 계층에서 요청 크기 제한, rate limit, 모니터링을 추가하세요.
-- CDN 스크립트는 운영 배포 전 버전 고정과 무결성 검증 또는 자체 호스팅을 권장합니다.
+- CDN 스크립트(marked, DOMPurify)는 명시 버전 고정과 SRI 무결성 해시가 적용돼 있습니다. 버전을 올릴 때 해시도 함께 갱신하거나 자체 호스팅하세요.
 - 데모 웹앱은 API 모델 자체의 웹 검색 도구를 붙이지 않습니다. 최신 팩트체크가 필요한 운영 환경에서는 별도 검색/브라우징 도구를 연결하거나 검증 결과를 입력에 함께 제공하세요.
 - 웹 검색 도구가 없는 환경에서는 외부 검증을 수행한 것처럼 출력하지 않고, 해당 항목을 `미수행(검색 도구 없음)` 또는 `미확인`으로 표시해야 합니다.
 

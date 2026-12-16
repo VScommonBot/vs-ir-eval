@@ -53,15 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($consent !== true) {
         http_response_code(400);
-        echo json_encode(['error' => 'You must consent to AI analysis through the authenticated VentureSquare model gateway.']);
-        exit;
-    }
-
-    // No default model is baked in; set OPENCLAW_MODEL in the server environment.
-    $model = (string)getenv('OPENCLAW_MODEL');
-    if ($model === '') {
-        http_response_code(500);
-        echo json_encode(['error' => 'Server configuration error: OPENCLAW_MODEL is not set.']);
+        echo json_encode(['error' => 'You must consent to AI analysis through an external AI API.']);
         exit;
     }
 
@@ -98,36 +90,102 @@ PROMPT;
         . "\n\nOutput mode: " . $mode
         . "\nOutput language: " . $language
         . "\n\nEvaluate this pitch or idea:\n\n" . $idea;
-    // The bridge location comes only from server configuration; there is no default path.
+    // Two server-side modes, selected by environment variables only:
+    // 1. Bridge mode (existing deployments): OPENCLAW_BRIDGE + OPENCLAW_MODEL.
+    //    Takes precedence when OPENCLAW_BRIDGE is set, so current setups
+    //    keep working unchanged.
+    // 2. Direct API mode (standalone public demo): OPENAI_API_KEY +
+    //    OPENAI_MODEL, with optional OPENAI_BASE_URL for any
+    //    OpenAI-compatible chat completions endpoint.
+    // No default model is baked in for either mode. The API key is read
+    // only from the server environment and is never written to the
+    // response or logs.
     $bridge = (string)getenv('OPENCLAW_BRIDGE');
-    if ($bridge === '') {
-        http_response_code(500);
-        echo json_encode(['error' => 'Server configuration error: OPENCLAW_BRIDGE is not set.']);
+    $api_key = (string)getenv('OPENAI_API_KEY');
+
+    if ($bridge !== '') {
+        $model = (string)getenv('OPENCLAW_MODEL');
+        if ($model === '') {
+            http_response_code(500);
+            echo json_encode(['error' => 'Server configuration error: OPENCLAW_MODEL is not set.']);
+            exit;
+        }
+        if (!is_file($bridge)) {
+            http_response_code(500);
+            echo json_encode(['error' => 'Server configuration error: OPENCLAW_BRIDGE does not point to an existing file.']);
+            exit;
+        }
+        $cmd = '/usr/bin/python3 ' . escapeshellarg($bridge)
+            . ' --model ' . escapeshellarg($model)
+            . ' --prompt-b64 ' . escapeshellarg(base64_encode($prompt));
+        $response = shell_exec($cmd . ' 2>&1');
+        $res_json = json_decode((string)$response, true);
+        if (!is_array($res_json)) {
+            http_response_code(502);
+            echo json_encode(['error' => 'Model gateway response was not valid JSON.']);
+            exit;
+        }
+        if (empty($res_json['ok'])) {
+            error_log('Model gateway error: ' . ($res_json['error'] ?? 'unknown'));
+            http_response_code(502);
+            echo json_encode(['error' => 'Model gateway request failed. Please try again later.']);
+            exit;
+        }
+        $markdown = $res_json['raw'] ?? '';
+        echo json_encode(['markdown' => $markdown], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    if (!is_file($bridge)) {
-        http_response_code(500);
-        echo json_encode(['error' => 'Server configuration error: OPENCLAW_BRIDGE does not point to an existing file.']);
+
+    if ($api_key !== '') {
+        $api_model = (string)getenv('OPENAI_MODEL');
+        if ($api_model === '') {
+            http_response_code(500);
+            echo json_encode(['error' => 'Server configuration error: OPENAI_MODEL is not set.']);
+            exit;
+        }
+        $base_url = (string)getenv('OPENAI_BASE_URL');
+        if ($base_url === '') {
+            $base_url = 'https://api.openai.com/v1';
+        }
+        $payload = json_encode([
+            'model' => $api_model,
+            'messages' => [
+                ['role' => 'user', 'content' => $prompt],
+            ],
+        ], JSON_UNESCAPED_UNICODE);
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => "Content-Type: application/json\r\n"
+                    . 'Authorization: Bearer ' . $api_key . "\r\n",
+                'content' => $payload,
+                'timeout' => 120,
+                'ignore_errors' => true,
+            ],
+        ]);
+        $api_response = @file_get_contents(rtrim($base_url, '/') . '/chat/completions', false, $context);
+        $status_line = $http_response_header[0] ?? '';
+        if ($api_response === false || strpos($status_line, ' 200 ') === false) {
+            // Log only the HTTP status line, never the key or request body.
+            error_log('Model API request failed: ' . $status_line);
+            http_response_code(502);
+            echo json_encode(['error' => 'Model API request failed. Please try again later.']);
+            exit;
+        }
+        $api_json = json_decode($api_response, true);
+        $markdown = $api_json['choices'][0]['message']['content'] ?? null;
+        if (!is_string($markdown) || $markdown === '') {
+            error_log('Model API response had no message content.');
+            http_response_code(502);
+            echo json_encode(['error' => 'Model API response was not in the expected format.']);
+            exit;
+        }
+        echo json_encode(['markdown' => $markdown], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    $cmd = '/usr/bin/python3 ' . escapeshellarg($bridge)
-        . ' --model ' . escapeshellarg($model)
-        . ' --prompt-b64 ' . escapeshellarg(base64_encode($prompt));
-    $response = shell_exec($cmd . ' 2>&1');
-    $res_json = json_decode((string)$response, true);
-    if (!is_array($res_json)) {
-        http_response_code(502);
-        echo json_encode(['error' => 'Model gateway response was not valid JSON.']);
-        exit;
-    }
-    if (empty($res_json['ok'])) {
-        error_log('Model gateway error: ' . ($res_json['error'] ?? 'unknown'));
-        http_response_code(502);
-        echo json_encode(['error' => 'Model gateway request failed. Please try again later.']);
-        exit;
-    }
-    $markdown = $res_json['raw'] ?? '';
-    echo json_encode(['markdown' => $markdown], JSON_UNESCAPED_UNICODE);
+
+    http_response_code(500);
+    echo json_encode(['error' => 'Server configuration error: set OPENCLAW_BRIDGE (+ OPENCLAW_MODEL) or OPENAI_API_KEY (+ OPENAI_MODEL).']);
     exit;
 }
 ?>
@@ -138,9 +196,9 @@ PROMPT;
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VentureSquare IR Evaluation Demo</title>
-    <!-- Markdown parser and sanitizer, pinned to explicit versions. -->
-    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Markdown parser and sanitizer, pinned to explicit versions with SRI hashes. -->
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js" integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
         :root {
             --main-blue: #0032CD;
@@ -276,7 +334,7 @@ PROMPT;
         
         <p style="font-weight: bold;">Enter a public business idea or elevator pitch.</p>
         <div class="notice">
-            Your input will be sent to the OpenAI API to generate the review. This demo app does not intentionally store submissions, but the server operator and API provider may process them. Do not submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets. The result is a mentoring reference, not investment advice or a pass/fail decision.
+            Your input will be sent to an external AI API (the model provider configured by the server operator) to generate the review. This demo app does not intentionally store submissions, but the server operator and API provider may process them. Do not submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets. The result is a mentoring reference, not investment advice or a pass/fail decision.
         </div>
         <select id="modeInput" aria-label="Output mode">
             <option value="coaching" selected>Coaching mode - mentoring without score-first framing</option>
