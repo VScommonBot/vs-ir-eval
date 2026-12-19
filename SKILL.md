@@ -351,7 +351,14 @@ Keep the existing scoring and grade bands, and check the deck's numbers and clai
 5. **Ownership and deal terms (only when provided)**: fully diluted ownership, option pool, convertible securities (convertible bonds, SAFE-type contracts), liquidation preference multiple, participation and seniority, redemption, conversion and anti-dilution clauses, consent rights, and founder vesting. Do not assert legal or tax effect under Korean law; mark it `Needs legal confirmation`. Never request real term sheets or shareholder lists in a public demo or shared environment.
 6. **Recent change signals**: hiring, funding, product, key people, market, and technology changes, each with date, source, and positive / negative / neutral direction. This is not a recommendation on investment timing.
 
-If you can run code locally, use `python3 scripts/ir_calc.py {score|metrics|market|captable} input.json`. See `examples/` and the [calculator guide](scripts/README.md). `score` applies the stage weights and grade bands above and never fills a missing axis.
+Before drafting the report, if Python 3 and the repository are available locally, prepare one JSON input file per applicable check using the [calculator guide](scripts/README.md) and `examples/` for the input format, not for values. Run the applicable commands from the repository root:
+
+- `python3 scripts/ir_calc.py score score-input.json` — apply the stage weights to the evidence-backed axis scores when the mode calls for a grade or total. Leave missing axes unset; if the tool returns no total or grade, leave it unverified. Use the corresponding English grade label from the table above.
+- `python3 scripts/ir_calc.py metrics metrics-input.json` — recalculate unit economics and runway and compare them with the deck's claims.
+- `python3 scripts/ir_calc.py market market-input.json` — recalculate TAM/SAM/SOM using evidence-backed inputs and review any warnings.
+- `python3 scripts/ir_calc.py captable captable-input.json` — model dilution and exit proceeds only when suitable ownership and deal inputs are already available for local use. Label any `assumed_terms` as assumptions, not verified terms.
+
+Use the calculator's JSON results in the relevant report sections as arithmetic checks, not as independent verification or investment judgments. If a command fails, correct only inputs supported by the evidence; leave any unresolved result `Unverified`.
 
 ## Web Research Requirements
 
