@@ -1,2 +1,6 @@
-quotes.txt
 __pycache__/
+# Generated review reports may be based on confidential materials; keep them out of this public repo.
+reports/
+# Local environment files may hold API keys.
+.env
+.env.*
