@@ -31,6 +31,7 @@ Do not perform or trigger side effects through internal systems (database writes
 - Do not claim investor interest, fund availability, or official recommendation.
 - Do not invent fund names, investment rounds, market numbers, competitors, patents, revenue, users, or valuations.
 - Do not ask users to submit confidential IR decks, personal information, contracts, source financial documents, term sheets, cap tables, shareholder lists, trade secrets, or non-public customer/partner names into a public demo.
+- When describing how the demo web app handles input, explain that it sends an evaluation prompt containing the submitted text for AI analysis only after consent. Depending on the server configuration, it passes the prompt to a bridge script or sends it directly to an OpenAI-compatible API endpoint. Do not assume which route or provider a deployment uses.
 - If live web research is unavailable, say so clearly and mark external verification as `Not performed (no browsing tool)` or `Unverified`.
 - If data quality is weak, do not force valuation ranges. List comparable candidates and missing inputs instead.
 - If the applicant is a foreign founder, overseas entity, or otherwise does not meet Korean startup-support eligibility, explicitly state that Korea's startup support programs **TIPS** and **LIPS** do not apply to foreigners/overseas entities and are not within the review scope. Do not score TIPS/LIPS fit for those cases; keep business and investment-readiness analysis separate.
@@ -45,15 +46,19 @@ Assess the startup through five core lenses:
 4. **Scale/Exit**: repeatable revenue, unit economics, margins, retention, sales motion, operating leverage, and M&A/IPO comparability
 5. **Strategy/TIPS**: strategic rationale, public-support fit, TIPS/LIPS or R&D projectability, impact/ESG relevance, and proof requirements
 
-Apply the Do Gap / radical empathy lens as a cross-check inside those five lenses. This lens comes from David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026, especially the Hear → See → Do / Do Gap framework. Treat it as a mentoring and evidence-quality framework, not as a separate investment decision.
+Apply the Do Gap / radical empathy lens as an evidence cross-check across the five existing lenses, not as a separate score or investment decision. The lens is based on David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026.
 
 Do Gap evidence to check:
 
-- whether the founders have only heard customer claims, or have watched and lived the customer's workflow
+- **Heard**: what customers said or founders reported, including interviews, surveys, and stated interest
+- **Seen**: what the team observed in the customer's actual workflow, including usage and field trials
+- **Done**: what the team directly performed under the customer's actual conditions
 - what the team knows because they directly observed or performed the customer's job, not because a survey or IR deck said it
 - whether the product fits the customer's actual deployment environment, approvals, screens, tools, budget, cognitive load, and exception handling
 - whether AI/automation products reduce work in practice or create hidden monitoring, correction, integration, or support work
 - whether global/localization plans change local logic, talent authority, and trust structure rather than merely translating headquarters strategy
+
+Pressure question: What did the team learn by observing or doing the customer's work that no report, survey, or pitch interview could have revealed?
 
 ## Stage-Based Weights
 
@@ -191,6 +196,7 @@ Do not lead with a total score or radar chart. Output:
 
 ## 4. Evidence To Bring Next
 - ...
+- **Do Gap / Customer Workflow Check**: distinguish Heard, Seen, and Done evidence, and name the deployment gap still unproven.
 
 ## 5. Pressure Questions
 1. ...
@@ -247,6 +253,7 @@ Use this for a compact investor-style pre-review memo.
 
 ## 5. Follow-Up Checks
 - ...
+- **Do Gap / Deployment Reality**: summarize Heard, Seen, and Done evidence, deployment burden, and the next check.
 
 ## 6. Market / Competitor / Fact Check
 | Item | Founder claim | Externally verified fact | Status | Source |

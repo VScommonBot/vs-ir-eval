@@ -71,7 +71,7 @@ Separate:
 - **Unverified**: what still needs evidence
 - **Not performed (no browsing tool)**: what could not be checked because the runtime lacks browsing/search
 
-Apply the Do Gap / radical empathy lens from David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026, as an evidence-quality cross-check. Distinguish customer claims the team has heard from customer workflows the team has observed or lived. This is a mentoring lens, not an investment decision.
+Apply the Do Gap / radical empathy lens from David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026, as an evidence cross-check across the existing review axes, not as a separate score or investment decision. Distinguish what the team heard, saw, and did in the customer's workflow. Check whether automation saves work or shifts it to monitoring, correction, integration, or support, and whether localization fits local workflows, decision-making, and trust rather than simply translating.
 
 ## Output Mode Selection
 

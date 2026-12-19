@@ -4,6 +4,7 @@ All notable changes to this repository are recorded here. Dates are when the cha
 
 ## Unreleased
 
+- Clarified both demo processing routes in the bilingual disclosures and that Do Gap cross-checks evidence without adding a score.
 - Added GitHub Actions CI (`.github/workflows/test.yml`): unit tests, calculator examples, and prompt-copy sync check on push and pull requests.
 
 ## 1.2.0 — 2026-12-16

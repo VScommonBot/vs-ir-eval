@@ -2,6 +2,10 @@
 
 `vs-ir-eval` is a public mentoring aid for preparing startup IR decks and business plans. It does not generate investment advice, suitability judgments, investment commitments, pass/fail decisions, or official VentureSquare investment decisions.
 
+## Demo Web App Data Handling
+
+After you consent, the demo sends an evaluation prompt containing your submitted text for AI analysis. Depending on the server operator’s configuration, the app passes the prompt to a bridge script or sends it directly to an OpenAI-compatible API endpoint. The server operator and model provider may process the submission, as may any intermediary used by the bridge.
+
 ## Do Not Enter
 
 - Confidential IR decks or full unpublished pitch materials
