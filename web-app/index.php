@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($consent !== true) {
         http_response_code(400);
-        echo json_encode(['error' => 'You must consent to AI analysis through an external AI API.']);
+        echo json_encode(['error' => 'You must consent to sending your input for AI analysis as described in the demo notice.']);
         exit;
     }
 
@@ -76,10 +76,18 @@ Keep the radar chart URL compact and do not add spaces inside the chart data arr
 PROMPT;
 
     $prompt_file = $language === 'ko' ? 'VS_IR_EVAL.ko.prompt.md' : 'VS_IR_EVAL.prompt.md';
-    $system_prompt_full = file_get_contents(__DIR__ . '/' . $prompt_file);
-    // If the file exists, use it. Otherwise use the fallback string.
-    if ($system_prompt_full !== false && trim($system_prompt_full) !== '') {
-        $system_prompt = $system_prompt_full;
+    $prompt_paths = [dirname(__DIR__) . '/' . $prompt_file, __DIR__ . '/' . $prompt_file];
+    $loaded_prompt = false;
+    foreach ($prompt_paths as $prompt_path) {
+        $contents = is_file($prompt_path) ? @file_get_contents($prompt_path) : false;
+        if ($contents !== false && trim($contents) !== '') {
+            $system_prompt = $contents;
+            $loaded_prompt = true;
+            break;
+        }
+    }
+    if (!$loaded_prompt) {
+        error_log('Evaluation prompt unavailable; using the built-in fallback for ' . $language . '.');
     }
     $runtime_note = 'Runtime capability note: this demo web app does not provide live web search or browsing tools. Do not claim that external verification was performed unless the user supplied sources or URLs. Mark unverifiable facts as Not performed (no browsing tool) or Unverified, and turn market, valuation, and VCS sections into search guidance/checklists when live verification is unavailable.';
     $language_note = $language === 'ko'
@@ -334,7 +342,7 @@ PROMPT;
         
         <p style="font-weight: bold;">Enter a public business idea or elevator pitch.</p>
         <div class="notice">
-            Your input will be sent to an external AI API (the model provider configured by the server operator) to generate the review. This demo app does not intentionally store submissions, but the server operator and API provider may process them. Do not submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets. The result is a mentoring reference, not investment advice or a pass/fail decision.
+            If you consent, this demo sends a prompt containing your input for AI analysis. Depending on the server operator's configuration, the app passes the prompt to a bridge script or sends it directly to an OpenAI-compatible API endpoint. The server operator and model provider may process your input, as may any intermediary used by the bridge. This demo app does not intentionally store submissions. Do not submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets. The result is a mentoring reference, not investment advice or a pass/fail decision.
         </div>
         <select id="modeInput" aria-label="Output mode">
             <option value="coaching" selected>Coaching mode - mentoring without score-first framing</option>
@@ -348,7 +356,7 @@ PROMPT;
         <textarea id="ideaInput" placeholder="Example: We are building an AI inventory-management chatbot for small merchants. Unlike traditional ERP tools, it lets owners place orders through a familiar messaging workflow..."></textarea>
         <label class="consent">
             <input id="consentInput" type="checkbox">
-            <span>I consent to sending my input to an external API for AI analysis.</span>
+            <span>I consent to sending my input for AI analysis as described above.</span>
         </label>
         
         <button id="submitBtn" class="btn">Run AI Mentoring Review</button>
@@ -368,7 +376,7 @@ PROMPT;
                 return;
             }
             if (!consentToAiProcessing) {
-                alert('Please consent to external API processing for AI analysis.');
+                alert('Please consent to sending your input for AI analysis as described above.');
                 return;
             }
             if (idea.length > 12000) {

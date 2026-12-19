@@ -5,6 +5,7 @@ All notable changes to this repository are recorded here. Dates are when the cha
 ## Unreleased
 
 - Added GitHub Actions CI (`.github/workflows/test.yml`): unit tests, calculator examples, and prompt-copy sync check on push and pull requests.
+- The demo now reads canonical prompts first, retaining the bundled copies and built-in prompt as fallbacks, and explains both processing routes when asking for consent.
 
 ## 1.2.0 — 2026-12-16
 
