@@ -264,7 +264,7 @@ php -S 127.0.0.1:8080 -t web-app
 
 If `OPENCLAW_BRIDGE` is set, bridge mode takes precedence, so existing deployments keep working unchanged even if `OPENAI_API_KEY` is also present. The bridge script is not included in this repository; it must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). In direct API mode the key is sent only in the `Authorization` header to the configured endpoint and is never written to responses or logs; PHP needs `allow_url_fopen` and the OpenSSL extension for the HTTPS call. If neither mode is configured, or a required variable for the selected mode is missing, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set them in the server configuration there.
 
-The prompt files under `web-app/` are copies for the demo's convenience. The canonical versions are the root `VS_IR_EVAL.prompt.md` and `VS_IR_EVAL.ko.prompt.md`; edit those first and copy them over (see [AGENTS.md](AGENTS.md)).
+The demo tries the canonical `VS_IR_EVAL.prompt.md` or `VS_IR_EVAL.ko.prompt.md` at the repository root first. If the selected file is missing, unreadable, or empty, it tries the corresponding copy under `web-app/`, so deploying just that directory still works. If neither file can be loaded, the app logs a warning and uses its built-in prompt. Edit the canonical files first and sync the copies (see [AGENTS.md](AGENTS.md)).
 
 Public deployment checklist:
 
