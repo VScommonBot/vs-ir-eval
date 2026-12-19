@@ -4,11 +4,9 @@
 
 기존의 단순 요약 봇을 넘어, **'진짜 고객을 만나는가?', '우리 말고는 하기 어려운가?', '역량 없는 리더가 완성되지 않은 기술에 집착하는 것은 아닌가?'** 등 초기 투자 심사역의 날카로운 관점으로 사업을 해체하고 압박 질문을 도출합니다.
 
-2026-05 업데이트로 Sequoia, Y Combinator, a16z, Bessemer의 공개 투자/피치/지표 프레임워크를 보조 렌즈로 접목했습니다. 단, 이 저장소는 공개 배포용이므로 실제 투자 의사결정, 투자 권유, 내부 투자위원회 기준을 대체하지 않습니다.
+Sequoia, Y Combinator, a16z, Bessemer의 공개 투자/피치/지표 프레임워크를 보조 렌즈로 접목하고, 종합 판단은 점수가 아니라 **최상 / 우수 / 보통 / 미흡 / 보완 필요** 5단계 등급으로 구분하며, IR 자기주장과 외부 검증 사실을 분리합니다. VCS 투자사·펀드 매칭은 확정 추천이 아니라 공식 사이트 검색 가이드와 공개 정보 기반 샘플 후보 소개입니다. David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)에서 제시한 Do Gap / Radical Empathy 렌즈도 함께 사용합니다. 이 렌즈는 공개 멘토링과 투자심사 준비에서 창업팀이 고객을 들은 수준인지, 실제 현장에서 보고 고객 업무를 살아본 수준인지를 구분하는 증거 품질 기준입니다.
 
-2026-05 보완 업데이트에서는 점수 중심 출력의 오용 위험을 줄이기 위해 종합 판단을 **최상 / 우수 / 보통 / 미흡 / 보완 필요** 5단계 등급으로 구분하고, IR 자기주장과 외부 검증 사실을 분리하도록 바꿨습니다. VCS 투자사·펀드 매칭도 확정 추천이 아니라 공식 사이트 검색 가이드와 공개 정보 기반 샘플 후보 소개로 톤을 낮췄습니다.
-
-2026-06 업데이트에서는 David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)에서 제시한 Do Gap / Radical Empathy 렌즈를 추가했습니다. 이 렌즈는 공개 멘토링과 투자심사 준비에서 창업팀이 고객을 들은 수준인지, 실제 현장에서 보고 고객 업무를 살아본 수준인지를 구분하는 증거 품질 기준입니다.
+단, 이 저장소는 공개 배포용이므로 실제 투자 의사결정, 투자 권유, 내부 투자위원회 기준을 대체하지 않습니다. 변경 이력은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ## 공개용과 내부용 기능 구분
 
@@ -16,15 +14,15 @@
 
 > 이 기능은 공개용 스킬, 벤처스퀘어 내부용 스킬, 또는 양쪽 모두 중 어디에 포함할까요?
 
-공개용 기능은 창업자 코칭, 공개 데모, 외부 공유 가능한 피드백, 근거 기반 준비 가이드에 한정합니다. 내부용 기능은 벤처스퀘어 DB 조회, 관계 이력, 투자심의 워크플로우, Gmail/Drive/Google Chat 처리, 보고서 업로드·전달, 내부 coverage gate, revision logging을 포함합니다.
+공개용 기능은 창업자 코칭, 공개 데모, 외부 공유 가능한 피드백, 근거 기반 준비 가이드에 한정합니다. 내부 시스템 연동이 필요한 기능(비공개 데이터 조회, 관계 이력, 투자심의 워크플로우, 내부 메시지 처리, 보고서 업로드·전달, 내부 검증 게이트, revision logging)은 내부용입니다.
 
-이 공개 저장소는 DB write, Drive 업로드, 이메일 회신, Google Chat/Telegram 발송, n8n 워크플로우 변경, 내부 보고서 전달 같은 사이드 이펙트를 직접 수행하지 않습니다. 해당 작업은 비공개 내부 스킬 또는 명시적으로 승인된 내부 자동화에 둡니다.
+이 공개 저장소는 내부 시스템을 통한 사이드 이펙트(DB write, 파일 업로드, 이메일·메신저 발송, 워크플로우 변경, 내부 보고서 전달)를 직접 수행하지 않습니다. 해당 작업은 비공개 내부 스킬 또는 명시적으로 승인된 내부 자동화에 둡니다.
 
 공개 데모나 외부 공유 전에 [공개 사용 안내](NOTICE.md)를 먼저 확인하세요.
 
 ## 사용법 (Usage)
 
-OpenClaw 에이전트(또는 호환되는 프롬프트 환경)에 사업계획서, IR 덱 텍스트, 또는 아이디어 요약본을 전달하며 아래처럼 요청하세요.
+호환되는 에이전트나 프롬프트 환경([설치](#설치-installation) 참고)에 사업계획서, IR 덱 텍스트, 또는 아이디어 요약본을 전달하며 아래처럼 요청하세요.
 
 > **"이 사업계획서를 vs-ir-eval 스킬로 평가해줘"**  
 > **"벤처스퀘어 스타일로 이 스타트업 분석해줘"**
@@ -187,7 +185,7 @@ OpenClaw 에이전트(또는 호환되는 프롬프트 환경)에 사업계획�
 - https://www.vcs.go.kr/web/portal/investor/list
 - https://www.vcs.go.kr/web/portal/rsh/list
 
-## 숫자 검증 (v1.1.0, 2026-11)
+## 숫자 검증
 
 판단은 기존 벤처스퀘어 프레임이 하고, 숫자는 계산 도구로 다시 확인할 수 있게 했습니다. 평가축, 업력별 가중치, 5단계 등급은 바뀌지 않았습니다.
 
@@ -209,38 +207,70 @@ python3 scripts/ir_calc.py metrics examples/metrics.json
 
 ## 설치 (Installation)
 
-이 스킬은 OpenClaw의 `skills` 디렉토리에 복사하여 즉시 사용할 수 있습니다.
+사용 환경에 맞는 경로를 고르세요. 세 경로 모두 같은 파일을 쓰며, 프롬프트 정본은 루트의 `VS_IR_EVAL.prompt.md`와 `VS_IR_EVAL.ko.prompt.md`입니다.
+
+**1. 에이전트 스킬 디렉터리** — 사용하는 에이전트 런타임이 스캔하는 스킬 디렉터리에 클론합니다. 경로는 런타임마다 다르며, 아래는 OpenClaw 예시입니다.
 
 ```bash
-# 스킬 디렉토리로 이동
-cd ~/.openclaw/workspace/skills
-
-# 저장소 클론
+cd ~/.openclaw/workspace/skills   # 또는 사용하는 런타임의 스킬 디렉터리
 git clone https://github.com/VScommonBot/vs-ir-eval.git
 ```
 
-## 웹앱 배포 전 설정
+**2. 프롬프트만 사용** — 설치가 필요 없습니다. `VS_IR_EVAL.ko.prompt.md`(영어 출력은 `VS_IR_EVAL.prompt.md`)를 원하는 채팅 모델의 시스템 프롬프트로 붙여 넣고 사업계획서나 IR 텍스트를 전달하세요.
 
-`web-app/index.php`는 공개 데모용 단일 파일 PHP 웹앱입니다. API 키를 소스 코드에 직접 넣지 말고, 서버 환경변수로만 주입하세요.
+**3. 계산 도구만 사용** — 아무 곳에나 클론하고 Python 3(표준 라이브러리만 사용)로 숫자 검증을 실행합니다.
 
 ```bash
-export OPENCLAW_MODEL="openai/gpt-5.4-mini"
-export OPENAI_MODEL="<your-preferred-chat-model>"
+git clone https://github.com/VScommonBot/vs-ir-eval.git
+cd vs-ir-eval
+python3 scripts/ir_calc.py metrics examples/metrics.json
+```
+
+## 보고서 저장 규약
+
+에이전트가 검토 결과를 파일로 저장할 때는 기업·날짜당 Markdown 파일 하나로 저장해 찾기·비교하기 쉽게 합니다.
+
+```text
+reports/<company-slug>-<YYYY-MM-DD>-<mode>.md
+# 예: reports/acme-robotics-2026-12-16-screening.md
+```
+
+`<mode>`는 `coaching`, `screening`, `full` 중 하나입니다. 보고서 머리말에는 모드, 출력 언어, 사용한 입력 자료, 외부 검증 수행 여부를 명시합니다. 같은 기업의 이전 보고서를 덮어쓰지 말고 `-v2` 같은 버전 접미사를 붙입니다. 비공개 자료로 만든 보고서는 이 공개 저장소가 아닌 비공개 저장소에 둡니다.
+
+산출물 형태는 가상 입력 `examples/*.json`으로 만든 screening 모드 완성본 예시 [examples/example-report-screening.ko.md](examples/example-report-screening.ko.md)를 참고하세요.
+
+## 웹앱 배포 전 설정
+
+`web-app/index.php`는 환경변수로 고르는 두 가지 서버 모드를 가진 단일 파일 PHP 데모 웹앱입니다. API 키를 소스 코드에 직접 넣지 말고 서버 환경변수로만 주입하세요. 두 모드 모두 기본 모델이 코드에 박혀 있지 않습니다.
+
+**직접 API 호출 모드 (독립 공개 데모)** — API 키와 모델을 지정하면 OpenAI 호환 chat completions 엔드포인트를 직접 호출합니다.
+
+```bash
+export OPENAI_API_KEY="<your-api-key>"    # 서버 환경변수로만. 커밋 금지
+export OPENAI_MODEL="<your-model-id>"     # 필수. 기본 모델이 코드에 박혀 있지 않습니다
+# export OPENAI_BASE_URL="https://api.openai.com/v1"   # 선택. OpenAI 호환 엔드포인트면 됩니다
+php -S 127.0.0.1:8080 -t web-app
+```
+
+**브리지 모드 (기존 배포)** — 브리지 스크립트 경로와 모델을 지정하면 기존처럼 브리지를 호출합니다.
+
+```bash
+export OPENCLAW_MODEL="<your-model-id>"   # 필수. 기본 모델이 코드에 박혀 있지 않습니다
 export OPENCLAW_BRIDGE="/path/to/openclaw_gateway_generate.py"
 php -S 127.0.0.1:8080 -t web-app
 ```
 
-`OPENCLAW_BRIDGE`(필수)는 모델 게이트웨이를 호출하는 브리지 스크립트의 파일 경로입니다. 이 스크립트는 저장소에 포함되어 있지 않으며, `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. 변수가 없거나 파일이 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
+`OPENCLAW_BRIDGE`가 설정돼 있으면 브리지 모드가 우선하므로, `OPENAI_API_KEY`가 함께 있어도 기존 배포는 그대로 동작합니다. 브리지 스크립트는 저장소에 포함되어 있지 않으며, `--model`과 `--prompt-b64`를 받아 `ok`, `raw`(실패 시 `error`) 항목이 있는 JSON을 출력해야 합니다. 직접 API 호출 모드에서 키는 설정된 엔드포인트로 보내는 `Authorization` 헤더에만 실리고 응답·로그에 남지 않습니다. HTTPS 호출에는 PHP의 `allow_url_fopen`과 OpenSSL 확장이 필요합니다. 두 모드 중 어느 것도 설정되지 않았거나 선택된 모드의 필수 변수가 없으면 웹앱은 설정 오류(HTTP 500)를 반환합니다. PHP-FPM이나 Apache에서는 셸의 `export` 값이 전달되지 않을 수 있으므로 서버 설정에 지정하세요.
 
-웹앱은 저장소 루트의 `VS_IR_EVAL.prompt.md` / `VS_IR_EVAL.ko.prompt.md`를 시스템 프롬프트로 읽습니다. 따라서 `web-app/` 디렉터리만 따로 배포하지 말고 저장소 전체를 배포하세요(`web-app/`이 이 파일들 옆에 있어야 합니다). 파일이 없으면 오류 로그를 남기고 짧은 내장 프롬프트로 대체합니다.
+데모는 저장소 루트의 정본 `VS_IR_EVAL.prompt.md` 또는 `VS_IR_EVAL.ko.prompt.md`를 먼저 읽습니다. 해당 파일이 없거나, 읽을 수 없거나, 비어 있으면 `web-app/`의 같은 언어 사본을 읽으므로 이 디렉터리만 배포해도 동작합니다. 두 파일 모두 읽어 사용할 수 없으면 경고를 로그에 남기고 내장 프롬프트를 사용합니다. 수정은 정본에서 먼저 하고 사본을 동기화하세요([AGENTS.md](AGENTS.md) 참고).
 
 공개 배포 시 주의 사항:
-- 입력 자료는 OpenAI API로 전송되므로 사용자에게 전송 고지와 동의를 받아야 합니다.
+- 입력 자료는 외부 AI API(서버 운영자가 설정한 제공자)로 전송되므로 사용자에게 전송 고지와 동의를 받아야 합니다.
 - 비공개 IR, 개인정보, 계약서, 재무자료 원문 등 민감한 자료를 넣지 않도록 안내해야 합니다.
 - 공개 데모 기본 모드는 Coaching mode를 권장합니다. Full report는 사용자가 직접 선택하게 두세요.
 - 모델 응답 Markdown은 HTML로 렌더링하기 전에 sanitize해야 합니다. 기본 웹앱은 DOMPurify를 사용합니다.
 - 공개 서버에 배포할 때는 웹서버 또는 애플리케이션 계층에서 요청 크기 제한, rate limit, 모니터링을 추가하세요.
-- CDN 스크립트는 운영 배포 전 버전 고정과 무결성 검증 또는 자체 호스팅을 권장합니다.
+- CDN 스크립트(marked, DOMPurify)는 명시 버전 고정과 SRI 무결성 해시가 적용돼 있습니다. 버전을 올릴 때 해시도 함께 갱신하거나 자체 호스팅하세요.
 - 데모 웹앱은 API 모델 자체의 웹 검색 도구를 붙이지 않습니다. 최신 팩트체크가 필요한 운영 환경에서는 별도 검색/브라우징 도구를 연결하거나 검증 결과를 입력에 함께 제공하세요.
 - 웹 검색 도구가 없는 환경에서는 외부 검증을 수행한 것처럼 출력하지 않고, 해당 항목을 `미수행(검색 도구 없음)` 또는 `미확인`으로 표시해야 합니다.
 

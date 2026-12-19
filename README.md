@@ -9,9 +9,11 @@ It goes beyond simple summarization. The skill asks practical early-stage questi
 - Is the team chasing unfinished technology without enough customer evidence?
 - Can the company reach paid usage, operating leverage, and a credible exit path?
 
-The 2026-05 version also uses public Sequoia, Y Combinator, a16z, Bessemer, marketplace, and SaaS evaluation lenses as supporting references. This repository is for public use, so it does **not** replace real investment decisions, investment advice, confidential investment committee standards, or due diligence.
+Supporting references include the public Sequoia, Y Combinator, a16z, Bessemer, marketplace, and SaaS evaluation lenses, plus David Kim's Do Gap / radical empathy lens from *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026), used as a public mentoring and evidence-quality cross-check: did the team only hear customer claims, or has it seen and lived the customer's workflow?
 
-The 2026-06 update adds David Kim's Do Gap / radical empathy lens from *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026). This is used as a public mentoring and evidence-quality cross-check: did the team only hear customer claims, or has it seen and lived the customer's workflow?
+This repository is for public use, so it does **not** replace real investment decisions, investment advice, confidential investment committee standards, or due diligence. Change history lives in [CHANGELOG.md](CHANGELOG.md).
+
+> Note: the number calculator (`scripts/ir_calc.py`) prints its output in Korean. See the [calculator guide](scripts/README.md).
 
 ## Public vs Internal Features
 
@@ -19,9 +21,9 @@ When adding a new evaluation item, workflow, output field, or automation, classi
 
 > Should this belong to the public skill, the internal VentureSquare skill, or both?
 
-Public features are limited to founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Internal features include VentureSquare DB lookup, relationship history, investment committee workflow, Gmail/Drive/Google Chat handling, report upload/delivery, internal coverage gates, and revision logging.
+Public features are limited to founder coaching, public demos, externally shareable critique, and evidence-based preparation guidance. Anything that needs internal system integration — private data lookup, relationship history, investment committee workflow, internal messaging, report upload/delivery, internal review gates, or revision logging — is internal-only.
 
-This public repository must not directly perform side effects such as DB writes, Drive uploads, email replies, Google Chat/Telegram posts, n8n workflow changes, or internal report delivery. Those belong in the private internal skill or an explicitly approved internal automation.
+This public repository must not directly perform side effects through internal systems (database writes, file uploads, email or messenger sends, workflow changes, or internal report delivery). Those belong in the private internal skill or an explicitly approved internal automation.
 
 Before using this in a public demo or sharing it externally, read [Public Use Notice](NOTICE.md).
 
@@ -38,7 +40,7 @@ The demo web app also supports Korean and English output. Select the preferred o
 
 ## Usage
 
-Give an OpenClaw agent or compatible prompt runtime a business plan, pitch deck text, product summary, or idea brief and ask:
+Give any compatible agent or prompt runtime (see [Installation](#installation)) a business plan, pitch deck text, product summary, or idea brief and ask:
 
 > "Evaluate this business plan with the vs-ir-eval skill."
 
@@ -185,7 +187,7 @@ Reference links:
 - https://www.vcs.go.kr/web/portal/investor/list
 - https://www.vcs.go.kr/web/portal/rsh/list
 
-## Number Checks (v1.1.0, 2026-11)
+## Number Checks
 
 The existing VentureSquare framework still makes the judgment; numbers can now be rechecked with a calculator. Review lenses, stage weights, and grade bands are unchanged.
 
@@ -207,37 +209,72 @@ These checks and the "code for numbers, judgment for people and AI" split draw o
 
 ## Installation
 
-Copy this repository into your OpenClaw skills directory.
+Pick whichever path fits your runtime. All three use the same files; the root prompt files (`VS_IR_EVAL.prompt.md`, `VS_IR_EVAL.ko.prompt.md`) are the canonical prompt source.
+
+**1. Agent skill directory** — clone into the skills directory your agent runtime scans (the path differs by runtime; OpenClaw shown as an example):
 
 ```bash
-cd ~/.openclaw/workspace/skills
+cd ~/.openclaw/workspace/skills   # or your runtime's skills directory
 git clone https://github.com/VScommonBot/vs-ir-eval.git
 ```
 
-## Web App Setup
+**2. Prompt only** — no installation. Paste `VS_IR_EVAL.prompt.md` (or `VS_IR_EVAL.ko.prompt.md` for Korean output) as the system prompt of any chat model, then provide the business plan or pitch text.
 
-`web-app/index.php` is a single-file PHP demo app. Do not place API keys in source code. Inject them only through server environment variables.
+**3. Calculator only** — clone anywhere and run the number checks with Python 3 (standard library only, output in Korean):
 
 ```bash
-export OPENCLAW_MODEL="openai/gpt-5.4-mini"
-export OPENAI_MODEL="<your-preferred-chat-model>"
+git clone https://github.com/VScommonBot/vs-ir-eval.git
+cd vs-ir-eval
+python3 scripts/ir_calc.py metrics examples/metrics.json
+```
+
+## Saving a Report
+
+When an agent writes a review to a file, use one Markdown file per company and date so reports stay easy to find and compare:
+
+```text
+reports/<company-slug>-<YYYY-MM-DD>-<mode>.md
+# e.g. reports/acme-robotics-2026-12-16-screening.md
+```
+
+`<mode>` is `coaching`, `screening`, or `full`. Keep the report header explicit about the mode, the output language, the input materials used, and whether external verification was performed. Do not overwrite an earlier report for the same company; add a version suffix (`-v2`) instead. Reports built from confidential materials belong in private storage, never in this public repository.
+
+See [examples/example-report-screening.ko.md](examples/example-report-screening.ko.md) for a complete screening-mode report built from the synthetic `examples/*.json` inputs (Korean, fictional data) so agents can match the expected output shape.
+
+## Web App Setup
+
+`web-app/index.php` is a single-file PHP demo app with two server-side modes, selected by environment variables. Do not place API keys in source code; inject them only through server environment variables. No default model is baked in for either mode.
+
+**Direct API mode (standalone public demo)** — set an API key and model; the app calls an OpenAI-compatible chat completions endpoint directly:
+
+```bash
+export OPENAI_API_KEY="<your-api-key>"    # server environment only; never commit it
+export OPENAI_MODEL="<your-model-id>"     # required; no default model is baked in
+# export OPENAI_BASE_URL="https://api.openai.com/v1"   # optional; any OpenAI-compatible endpoint
+php -S 127.0.0.1:8080 -t web-app
+```
+
+**Bridge mode (existing deployments)** — set a bridge script path and model; the app shells out to the bridge exactly as before:
+
+```bash
+export OPENCLAW_MODEL="<your-model-id>"   # required; no default model is baked in
 export OPENCLAW_BRIDGE="/path/to/openclaw_gateway_generate.py"
 php -S 127.0.0.1:8080 -t web-app
 ```
 
-`OPENCLAW_BRIDGE` (required) is the file path of the bridge script that calls the model gateway. The script is not included in this repository. It must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). If the variable is unset or the file does not exist, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set it in the server configuration there.
+If `OPENCLAW_BRIDGE` is set, bridge mode takes precedence, so existing deployments keep working unchanged even if `OPENAI_API_KEY` is also present. The bridge script is not included in this repository; it must accept `--model` and `--prompt-b64` and print JSON with `ok` and `raw` (`error` on failure). In direct API mode the key is sent only in the `Authorization` header to the configured endpoint and is never written to responses or logs; PHP needs `allow_url_fopen` and the OpenSSL extension for the HTTPS call. If neither mode is configured, or a required variable for the selected mode is missing, the web app returns a configuration error (HTTP 500). PHP-FPM and Apache may not pass shell `export` values through, so set them in the server configuration there.
 
-The web app reads its system prompt from `VS_IR_EVAL.prompt.md` / `VS_IR_EVAL.ko.prompt.md` at the repository root, so deploy the whole repository (keep `web-app/` next to those files), not only the `web-app/` directory. If the file is missing, the app logs an error and falls back to a short built-in prompt.
+The demo tries the canonical `VS_IR_EVAL.prompt.md` or `VS_IR_EVAL.ko.prompt.md` at the repository root first. If the selected file is missing, unreadable, or empty, it tries the corresponding copy under `web-app/`, so deploying just that directory still works. If neither file can be loaded, the app logs a warning and uses its built-in prompt. Edit the canonical files first and sync the copies (see [AGENTS.md](AGENTS.md)).
 
 Public deployment checklist:
 
-- Tell users that submitted text is sent to the OpenAI API and require consent.
+- Tell users that submitted text is sent to an external AI API (the provider configured by the server operator) and require consent.
 - Warn users not to submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets.
 - Keep Coaching mode as the public default.
 - Keep Korean and English outputs available. Do not remove the Korean prompt/doc files when updating the English public version.
 - Sanitize Markdown before rendering it as HTML. The demo app uses DOMPurify.
 - Add request-size limits, rate limiting, monitoring, and logging appropriate for your server.
-- Pin CDN assets with integrity checks or self-host them before production deployment.
+- CDN assets (marked, DOMPurify) are pinned to explicit versions with SRI integrity hashes; keep the hashes in sync when updating versions, or self-host the files.
 - The demo app does not provide live browsing tools. When external verification is needed, connect a separate search/browsing tool or provide verified sources in the input.
 
 ## Philosophy

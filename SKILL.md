@@ -17,9 +17,9 @@ When a requested feature, output section, automation, or workflow could affect b
 
 > Should this belong to the public skill, the internal VentureSquare skill, or both?
 
-Default to **public only** for founder coaching, public demos, and externally shareable materials. Default to **internal only** for DB lookup, Drive upload, Gmail replies, Google Chat feedback capture, investment committee workflow, internal scoring gates, private relationship history, or any side effect outside the local report draft.
+Default to **public only** for founder coaching, public demos, and externally shareable materials. Default to **internal only** for anything that needs internal system integration: private data lookup, file upload, email or messenger handling, investment committee workflow, internal scoring gates, private relationship history, or any side effect outside the local report draft.
 
-The public skill may describe recommended next steps, but it must not perform or trigger side effects such as database writes, Drive uploads, email replies, Google Chat/Telegram posts, n8n workflow mutations, or internal report delivery. Route those actions through the internal skill or an explicitly approved internal automation.
+The public skill may describe recommended next steps, but it must not perform or trigger side effects through internal systems (database writes, file uploads, email or messenger sends, workflow changes, or internal report delivery). Route those actions through the internal skill or an explicitly approved internal automation.
 
 ## Language Support
 
