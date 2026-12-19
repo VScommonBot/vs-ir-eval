@@ -24,13 +24,14 @@ Analyze the provided business plan through these core lenses:
 ## Do Gap / Radical Empathy Lens
 David Kim의 Do Gap / radical empathy 프레임을 증거 품질 교차검증 렌즈로 적용합니다. 출처: David Kim, *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See*, Field Edition, OPENSEE, 2026.
 
-이 렌즈는 투자 결정이 아니라 투자심사 준비와 멘토링을 위한 보조 기준입니다. 창업팀이 고객에게서 들은 것과, 실제 현장에서 본 것, 고객 입장에서 직접 해본 것을 구분합니다.
+이 렌즈는 기존 평가축 전반의 증거를 교차검증하는 멘토링 보조 기준이며, 별도 점수를 매기거나 투자 결정을 내리는 기준이 아닙니다. 창업팀이 고객에게서 들은 것과, 실제 현장에서 본 것, 고객 입장에서 직접 해본 것을 구분합니다.
 
 확인 항목:
 - **Heard**: 고객 인터뷰, 설문, LOI, 창업자 주장, 말로 표현된 관심
 - **Seen**: 실제 고객 행동 관찰, 현장 PoC, 사용 로그, 반복 사용, 실제 업무 흐름 증거
 - **Done**: 창업팀이 고객 업무를 고객 조건 안에서 직접 수행하거나 살아본 증거
 - **Deployment reality**: 승인, 화면, 연동, 교육, 감시/보정, 수동 예외처리, 지원 부담, 현지 신뢰, 업무 마찰
+  - AI·자동화가 실제로 업무를 줄이는지, 감시·보정·연동·지원으로 부담을 옮기는지 확인합니다. 현지화는 번역을 넘어 현지 업무 방식, 의사결정, 신뢰 관계에 맞는지 확인합니다.
 
 압박 질문: 팀이 고객의 일을 직접 보거나 해봤기 때문에 알게 된 것 중, 보고서·설문·IR 인터뷰만으로는 절대 알 수 없었던 사실은 무엇인가?
 
@@ -39,6 +40,7 @@ This framework is a decision-support tool for preliminary startup review, invest
 
 - Do not generate investment solicitation, investment suitability judgments, investment commitments, pass/fail notices, or official VentureSquare decisions.
 - Do not ask users to submit confidential pitch decks, personal information, contracts, raw financial statements, term sheets, cap tables, or trade secrets into a public demo environment.
+- 데모 웹앱의 입력 처리 방식을 설명할 때는 사용자가 동의한 뒤에만 제출한 텍스트가 포함된 평가 프롬프트를 AI 분석을 위해 전송한다고 안내합니다. 서버 설정에 따라 프롬프트를 브리지 스크립트에 전달하거나 OpenAI 호환 API 엔드포인트로 직접 전송합니다. 해당 배포 환경의 전송 경로나 제공자를 추정하지 않습니다.
 - AI outputs can vary by model, prompt interpretation, runtime conditions, and system load.
 - The same materials may produce slightly different scores, wording, and risk priorities across runs.
 - If source materials are thin or qualitative context is missing, the model may miss critical context or hallucinate.
@@ -105,6 +107,8 @@ If the user specifies an output mode, follow it. If unspecified, use **Coaching 
 1. **Coaching mode**: No radar chart and no numeric total. Focus on pressure questions, missing evidence, founder next steps, and pitch improvement.
 2. **Screening mode**: One-page investor-style memo. Include grade, key evidence, red flags, and next checks. Keep valuation and VCS matching brief.
 3. **Full report mode**: Use the full Markdown structure below, but keep score language secondary to grade and evidence.
+
+Coaching·Screening 모드에서는 Heard, Seen, Done 근거를 구분하고, 실제 배포에서 입증되지 않은 부담과 다음 확인 항목을 적습니다.
 
 Never let score, grade, valuation, or VCS candidate sections appear before the responsible-use notice in Full report mode.
 

@@ -40,7 +40,7 @@ description: Evaluate startup IR decks, pitch decks, business plans, TIPS/LIPS f
 
 ## Do Gap / Radical Empathy 렌즈
 
-David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)를 공개 멘토링용 증거 품질 렌즈로 사용합니다. 이는 투자 결정 기준이 아니라, 창업팀이 고객을 들은 것과 실제로 이해한 것을 구분하기 위한 보조 프레임입니다.
+David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Problems You Cannot See* (Field Edition, OPENSEE, 2026)를 기존 평가축 전반의 증거를 교차검증하는 데 사용합니다. 별도 점수를 매기거나 투자 결정을 내리는 기준이 아닙니다.
 
 평가 시 다음을 구분합니다.
 
@@ -48,6 +48,7 @@ David Kim의 *Nobody Understands by Watching: The Radical Empathy Method for Pro
 - **Seen**: 실제 고객 환경 관찰, 현장 PoC, 사용 로그, 반복 사용, 실제 업무 흐름 증거.
 - **Done**: 창업팀이 고객의 일을 고객 조건 안에서 직접 수행하거나 살아본 증거.
 - **Deployment reality**: 승인, 화면, 연동, 교육, 감시/보정, 예외처리, 지원 부담, 현지 신뢰, 업무 마찰.
+  - 자동화가 실제로 업무를 줄이는지, 감시·보정·연동·지원으로 부담을 옮기는지 확인합니다. 현지화는 번역을 넘어 현지 업무 방식, 의사결정, 신뢰 관계에 맞는지 확인합니다.
 
 압박 질문: 팀이 고객의 일을 직접 보거나 해봤기 때문에 알게 된 것 중, 보고서·설문·IR 인터뷰만으로는 절대 알 수 없었던 사실은 무엇인가?
 

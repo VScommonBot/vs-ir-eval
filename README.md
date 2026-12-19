@@ -268,7 +268,7 @@ The prompt files under `web-app/` are copies for the demo's convenience. The can
 
 Public deployment checklist:
 
-- Tell users that submitted text is sent to an external AI API (the provider configured by the server operator) and require consent.
+- Explain how the deployment sends the evaluation prompt, including the submitted text, for AI analysis: to the configured bridge script in bridge mode, or directly to the configured OpenAI-compatible endpoint in direct API mode. Identify who may process the input and require user consent before sending it.
 - Warn users not to submit confidential IR materials, personal information, contracts, source financials, term sheets, cap tables, shareholder lists, or trade secrets.
 - Keep Coaching mode as the public default.
 - Keep Korean and English outputs available. Do not remove the Korean prompt/doc files when updating the English public version.
